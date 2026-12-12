@@ -1,0 +1,47 @@
+[
+  {
+    "interrupt": {
+      "type": "clarification",
+      "questions": [
+        "What specific engineering discipline or specialty are you hiring for (e.g., Software, Mechanical, Civil)?",
+        "Which city or metro area in Texas is the position located in?"
+      ],
+      "reasoning": "The role 'Engineer' is overly broad without a technical domain, and the location 'Texas' is a broad state rather than a specific city or metro area, which would materially distort job search results and salary benchmarks.",
+      "original_request": {
+        "role": "Engineer",
+        "location": "Texas",
+        "seniority": null,
+        "work_mode": "hybrid",
+        "currency": "USD"
+      }
+    },
+    "resumed_with": {
+      "answers": [
+        "Backend Software Engineer (Senior level)",
+        "Austin, TX metro area, hybrid preferred, USD"
+      ]
+    }
+  },
+  {
+    "interrupt": {
+      "type": "plan_approval",
+      "search_plan": {
+        "title_variants": [
+          "Senior Backend Engineer",
+          "Senior Software Engineer Backend",
+          "Senior Backend Developer"
+        ],
+        "location": "Austin, TX",
+        "country_code": "us",
+        "date_range_days": 45,
+        "target_postings": 80,
+        "work_mode": "hybrid",
+        "broadening_notes": []
+      },
+      "message": "Review or edit the search plan before querying live job boards."
+    },
+    "resumed_with": {
+      "approved": true
+    }
+  }
+]

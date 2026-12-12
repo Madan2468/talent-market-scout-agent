@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+.pytest_cache/
+
+# Secrets & local state
+.env
+.env.*
+!.env.example
+.scout_store.json
+*.sqlite
+*.db
+
+# Assessment prompt PDF (per rules: do not commit assessment document)
+*Assessment*.pdf
+Joveo_Talent_Agent_Assessment.pdf
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/

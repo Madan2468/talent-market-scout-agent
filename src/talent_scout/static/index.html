@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talent Market Scout Agent — Canopy 3D Market Intelligence</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2300652C'/><path d='M9 16l4.5 4.5L23 11' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#00652C',
+            'on-primary': '#FFFFFF',
+            'primary-container': '#15803D',
+            'on-primary-container': '#D3FFD5',
+            'secondary': '#006A61',
+            'on-secondary': '#FFFFFF',
+            'secondary-container': '#86F2E4',
+            'on-secondary-container': '#003732',
+            'tertiary': '#97344A',
+            'on-tertiary': '#FFFFFF',
+            'tertiary-container': '#FFD9DD',
+            'on-tertiary-container': '#630A25',
+            'error': '#BA1A1A',
+            'on-error': '#FFFFFF',
+            'error-container': '#FFDAD6',
+            'on-error-container': '#93000A',
+            'success': '#15803D',
+            'on-success': '#FFFFFF',
+            'warning': '#B45309',
+            'on-warning': '#FFFFFF',
+            'background': '#F6FBF2',
+            'on-background': '#181D17',
+            'surface': '#F6FBF2',
+            'surface-dim': '#D6DCD3',
+            'surface-bright': '#FFFFFF',
+            'surface-container-lowest': '#FFFFFF',
+            'surface-container-low': '#F0F5EC',
+            'surface-container': '#EAEFE6',
+            'surface-container-high': '#E4EAE1',
+            'surface-container-highest': '#DFE4DB',
+            'on-surface': '#181D17',
+            'surface-variant': '#DAE6D7',
+            'on-surface-variant': '#3F493F',
+            'outline': '#6F7A6E',
+            'outline-variant': '#BECABC',
+            'inverse-surface': '#2C322C',
+            'inverse-on-surface': '#EDF2E9',
+            'inverse-primary': '#79DB8D',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'button': '6px',
+            'DEFAULT': '8px',
+            'md': '8px',
+            'lg': '12px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '12px',
+            'gutter-lg': '16px',
+            'gutter-xl': '24px',
+            'section': '32px',
+            'page-margin': '20px',
+          },
+          fontFamily: {
+            'display': ['"Space Grotesk"', 'sans-serif'],
+            'headline': ['"Space Grotesk"', 'sans-serif'],
+            'title': ['"Geist"', 'sans-serif'],
+            'body': ['"Geist"', 'sans-serif'],
+            'label': ['"Geist"', 'sans-serif'],
+            'mono': ['"Geist Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+            'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+            'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+            'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+            'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+            'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '-0.2px', fontWeight: '500' }],
+            'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'surface-enter': '220ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&family=Geist:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    #stage-3d { touch-action: none; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spin-slow { animation: spin 0.85s linear infinite; }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.55; }
+    }
+    .pulse-dot { animation: pulseDot 1.15s infinite; }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-enter { animation: slideUp 0.24s cubic-bezier(0.2, 0, 0, 1) both; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col bg-surface">
+
+    <!-- Top Application Header -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md sticky top-0 z-30">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">deployed_code</span>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-gutter-sm flex-wrap">
+            <h1 class="font-headline text-headline-md text-on-surface">Talent Market Scout Agent</h1>
+            <span class="font-mono text-mono-sm text-primary bg-surface-container-low border border-outline-variant px-gutter-sm py-gutter-xs rounded-sm tabular-nums">LangGraph HITL</span>
+            <span id="agentStatusPill" class="inline-flex items-center gap-1.5 font-mono text-mono-sm text-on-surface-variant bg-surface-container-low border border-outline-variant px-gutter-sm py-gutter-xs rounded-sm">
+              <span id="agentStatusDot" class="w-2 h-2 rounded-full bg-primary inline-block"></span>
+              <span id="agentStatusText">Ready</span>
+            </span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant">3D labor supply-demand topology, compensation IQR &amp; LangChain market brief</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <span id="memoryPill" class="font-mono text-mono-sm text-secondary bg-surface-container-low border border-outline-variant px-gutter-sm py-gutter-xs rounded-sm tabular-nums">Store: loading...</span>
+
+        <button id="btn-view-graph" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-button bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-sm text-primary" aria-hidden="true">account_tree</span>
+          <span>View graph</span>
+        </button>
+
+        <button id="btn-reset-camera" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-button bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+          <span>Reset camera</span>
+        </button>
+
+        <button id="btn-market-scan" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-button bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">radar</span>
+          <span>Run market scan</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Top KPI Strip -->
+    <section aria-label="Market summary metrics" class="px-page-margin pt-gutter-lg grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+      <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-title text-title-sm text-on-surface-variant">Relevant openings</h2>
+          <span id="kpi-openings-badge" class="font-mono text-mono-sm text-primary bg-surface-container-low px-gutter-sm py-gutter-xs rounded-sm tabular-nums">Preview</span>
+        </header>
+        <div>
+          <p id="kpi-openings" class="font-display text-headline-lg text-on-surface tabular-nums">--</p>
+          <p id="kpi-openings-sub" class="font-body text-body-sm text-on-surface-variant">Submit request to fetch live jobs</p>
+        </div>
+      </article>
+
+      <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-title text-title-sm text-on-surface-variant">Median annual comp</h2>
+          <span id="kpi-salary-badge" class="font-mono text-mono-sm text-secondary bg-surface-container-low px-gutter-sm py-gutter-xs rounded-sm tabular-nums">Annual</span>
+        </header>
+        <div>
+          <p id="kpi-salary" class="font-display text-headline-lg text-on-surface tabular-nums">--</p>
+          <p id="kpi-salary-sub" class="font-body text-body-sm text-on-surface-variant">Normalized middle 50% IQR</p>
+        </div>
+      </article>
+
+      <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-title text-title-sm text-on-surface-variant">Pay disclosure</h2>
+          <span id="kpi-disclosure-badge" class="font-mono text-mono-sm text-primary bg-surface-container-low px-gutter-sm py-gutter-xs rounded-sm tabular-nums">Verified</span>
+        </header>
+        <div>
+          <p id="kpi-disclosure" class="font-display text-headline-lg text-on-surface tabular-nums">--</p>
+          <p id="kpi-disclosure-sub" class="font-body text-body-sm text-on-surface-variant">Excludes ML-predicted estimates</p>
+        </div>
+      </article>
+
+      <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-title text-title-sm text-on-surface-variant">Hiring outlook</h2>
+          <span id="kpi-outlook-badge" class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-low px-gutter-sm py-gutter-xs rounded-sm tabular-nums">Pending</span>
+        </header>
+        <div>
+          <p id="kpi-outlook" class="font-display text-headline-lg text-on-surface tabular-nums">Ready</p>
+          <p id="kpi-outlook-sub" class="font-body text-body-sm text-on-surface-variant">Awaiting market scout run</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Main 3-Column Analytical Workspace -->
+    <main class="flex-1 px-page-margin py-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+      <!-- Left Rail: Request Form + Live LangGraph Pipeline Stepper -->
+      <aside aria-label="Hiring request and graph pipeline" class="lg:col-span-3 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+
+        <!-- Demo Presets -->
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-sm text-on-surface-variant uppercase">Demo presets</span>
+          <div class="flex flex-wrap gap-gutter-xs">
+            <button id="presetClear" type="button" class="inline-flex items-center gap-1 px-gutter-md py-gutter-xs rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-label text-body-sm hover:border-primary hover:bg-surface-variant transition-colors duration-state-change">
+              Data Analyst · Bangalore
+            </button>
+            <button id="presetAmbiguous" type="button" class="inline-flex items-center gap-1 px-gutter-md py-gutter-xs rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-label text-body-sm hover:border-primary hover:bg-surface-variant transition-colors duration-state-change">
+              Engineer · Texas (HITL)
+            </button>
+          </div>
+        </div>
+
+        <!-- Hiring Request Form -->
+        <form id="scoutForm" class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs w-full">
+            <span class="font-label text-label-lg text-on-surface">Role *</span>
+            <input id="role" name="role" required placeholder="e.g. Data Analyst or Engineer" class="w-full rounded-button bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary" />
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs w-full">
+            <span class="font-label text-label-lg text-on-surface">Location *</span>
+            <input id="location" name="location" required placeholder="e.g. Bangalore or Texas" class="w-full rounded-button bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary" />
+          </label>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs w-full">
+              <span class="font-label text-label-lg text-on-surface">Seniority</span>
+              <input id="seniority" name="seniority" placeholder="Senior, Mid" class="w-full rounded-button bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary" />
+            </label>
+            <label class="flex flex-col gap-gutter-xs w-full">
+              <span class="font-label text-label-lg text-on-surface">Currency</span>
+              <input id="currency" name="currency" placeholder="USD, INR" class="w-full rounded-button bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary" />
+            </label>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant uppercase">Work mode</span>
+            <input type="hidden" id="work_mode" name="work_mode" value="" />
+            <div class="flex flex-wrap gap-gutter-xs" id="workModeSeg" role="group" aria-label="Work mode">
+              <button type="button" data-val="" aria-pressed="true" class="wm-chip px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary border border-primary font-label text-body-sm transition-colors duration-state-change">Auto</button>
+              <button type="button" data-val="remote" aria-pressed="false" class="wm-chip px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant font-label text-body-sm hover:bg-surface-container-low transition-colors duration-state-change">Remote</button>
+              <button type="button" data-val="hybrid" aria-pressed="false" class="wm-chip px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant font-label text-body-sm hover:bg-surface-container-low transition-colors duration-state-change">Hybrid</button>
+              <button type="button" data-val="onsite" aria-pressed="false" class="wm-chip px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant font-label text-body-sm hover:bg-surface-container-low transition-colors duration-state-change">On-site</button>
+            </div>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs w-full">
+            <span class="font-label text-label-lg text-on-surface">User Profile ID (Store)</span>
+            <input id="user_id" name="user_id" value="default" class="w-full rounded-button bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" />
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs w-full">
+            <span class="font-label text-label-lg text-on-surface">Extra context</span>
+            <input id="notes" name="notes" placeholder="Optional domain or priority" class="w-full rounded-button bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary" />
+          </label>
+
+          <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+            <input type="checkbox" id="auto_approve_plan" class="rounded border-outline-variant text-primary focus:ring-primary" />
+            <span class="font-body text-body-sm text-on-surface-variant">Skip second pause (auto-approve plan)</span>
+          </label>
+
+          <button id="startBtn" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-button bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">play_arrow</span>
+            <span>Scout Talent Market</span>
+          </button>
+        </form>
+
+        <!-- Vertical LangGraph Execution Stepper -->
+        <div class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-surface-variant uppercase">LangGraph pipeline</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant">7 stages</span>
+          </div>
+          <div id="pipelineTrack" class="flex flex-col gap-1.5">
+            <div class="p-step flex items-center justify-between px-gutter-sm py-1.5 rounded-md border border-outline-variant bg-surface-container-low" data-step="intake">
+              <span class="font-label text-body-sm text-on-surface">01 · Intake &amp; Store</span>
+              <span class="p-dot font-mono text-mono-sm text-on-surface-variant">•</span>
+            </div>
+            <div class="p-step flex items-center justify-between px-gutter-sm py-1.5 rounded-md border border-outline-variant bg-surface-container-low" data-step="clarity">
+              <span class="font-label text-body-sm text-on-surface">02 · Assess clarity</span>
+              <span class="p-dot font-mono text-mono-sm text-on-surface-variant">•</span>
+            </div>
+            <div class="p-step flex items-center justify-between px-gutter-sm py-1.5 rounded-md border border-outline-variant bg-surface-container-low" data-step="clarify">
+              <span class="font-label text-body-sm text-on-surface">03 · HITL #1 clarify</span>
+              <span class="p-dot font-mono text-mono-sm text-on-surface-variant">•</span>
+            </div>
+            <div class="p-step flex items-center justify-between px-gutter-sm py-1.5 rounded-md border border-outline-variant bg-surface-container-low" data-step="plan">
+              <span class="font-label text-body-sm text-on-surface">04 · Plan / HITL #2</span>
+              <span class="p-dot font-mono text-mono-sm text-on-surface-variant">•</span>
+            </div>
+            <div class="p-step flex items-center justify-between px-gutter-sm py-1.5 rounded-md border border-outline-variant bg-surface-container-low" data-step="fetch">
+              <span class="font-label text-body-sm text-on-surface">05 · @tool fetch &amp; retry</span>
+              <span class="p-dot font-mono text-mono-sm text-on-surface-variant">•</span>
+            </div>
+            <div class="p-step flex items-center justify-between px-gutter-sm py-1.5 rounded-md border border-outline-variant bg-surface-container-low" data-step="batch">
+              <span class="font-label text-body-sm text-on-surface">06 · Send() parallel batch</span>
+              <span class="p-dot font-mono text-mono-sm text-on-surface-variant">•</span>
+            </div>
+            <div class="p-step flex items-center justify-between px-gutter-sm py-1.5 rounded-md border border-outline-variant bg-surface-container-low" data-step="brief">
+              <span class="font-label text-body-sm text-on-surface">07 · Brief (JSON + MD)</span>
+              <span class="p-dot font-mono text-mono-sm text-on-surface-variant">•</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Interactive 3D Market Graph Stage + Live HITL Interrupt Cards -->
+      <section aria-label="Interactive 3D job market graphs and HITL checkpoints" class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-md flex flex-col overflow-hidden min-h-[580px] relative">
+
+        <!-- Graph Mode HUD -->
+        <div class="p-gutter-md border-b border-outline-variant bg-surface-container-lowest flex flex-wrap items-center justify-between gap-gutter-sm z-10">
+          <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="3D graph metric">
+            <button data-metric="skills" type="button" aria-pressed="true" class="preset-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary border border-primary font-label text-label-lg transition-colors duration-state-change">
+              <span>Skills</span>
+            </button>
+            <button data-metric="employers" type="button" aria-pressed="false" class="preset-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant font-label text-label-lg hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+              <span>Employers</span>
+            </button>
+            <button data-metric="salary" type="button" aria-pressed="false" class="preset-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant font-label text-label-lg hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md text-secondary" aria-hidden="true">bar_chart</span>
+              <span>Salary band</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs">
+            <button id="btn-zoom-in" type="button" aria-label="Increase 3D tilt" class="inline-flex items-center justify-center w-8 h-8 rounded-button bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low hover:text-on-surface transition-colors">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">add</span>
+            </button>
+            <button id="btn-zoom-out" type="button" aria-label="Decrease 3D tilt" class="inline-flex items-center justify-center w-8 h-8 rounded-button bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low hover:text-on-surface transition-colors">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">remove</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Inline Error Banner -->
+        <div id="errorBox" hidden class="m-gutter-md p-gutter-md rounded-md bg-error-container border border-error text-on-error-container font-body text-body-sm"></div>
+
+        <!-- Inline Loading Banner -->
+        <div id="statusBar" hidden class="mx-gutter-md mt-gutter-md px-gutter-md py-gutter-sm rounded-md bg-surface-container-low border border-primary flex items-center gap-gutter-sm anim-enter">
+          <span class="material-symbols-outlined text-title-sm text-primary spin-slow" aria-hidden="true">progress_activity</span>
+          <span id="statusText" class="font-label text-label-lg text-primary">Running LangGraph agent...</span>
+        </div>
+
+        <!-- HITL Pause #1: Clarification Card -->
+        <section id="clarifyCard" hidden class="m-gutter-md p-gutter-lg rounded-md bg-surface-container-low border-2 border-warning flex flex-col gap-gutter-md anim-enter">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <span class="font-mono text-mono-sm text-warning bg-surface-container-lowest border border-warning px-gutter-sm py-0.5 rounded-sm">HITL Pause #1 · interrupt()</span>
+              <h2 class="font-headline text-headline-md text-on-surface mt-1">Clarification needed</h2>
+              <p id="clarifyReason" class="font-body text-body-sm text-on-surface-variant mt-0.5"></p>
+            </div>
+          </div>
+          <form id="clarifyForm" class="flex flex-col gap-gutter-md">
+            <div id="clarifyQuestions" class="flex flex-col gap-gutter-sm"></div>
+            <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+              <span class="font-mono text-mono-sm text-on-surface-variant">Command(resume=...)</span>
+              <button id="clarifySubmitBtn" type="submit" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-button bg-warning text-on-warning font-label text-label-lg hover:opacity-90 transition-opacity">
+                <span>Resume with answers</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- HITL Pause #2: Plan Approval Card -->
+        <section id="planCard" hidden class="m-gutter-md p-gutter-lg rounded-md bg-surface-container-low border-2 border-warning flex flex-col gap-gutter-md anim-enter">
+          <div>
+            <span class="font-mono text-mono-sm text-warning bg-surface-container-lowest border border-warning px-gutter-sm py-0.5 rounded-sm">HITL Pause #2 · interrupt()</span>
+            <h2 class="font-headline text-headline-md text-on-surface mt-1">Approve or edit search plan</h2>
+            <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Review title variants, location, and date range before calling live job APIs.</p>
+          </div>
+          <form id="planForm" class="flex flex-col gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface">Title variants (one per line)</span>
+              <textarea id="plan_titles" rows="3" required class="w-full rounded-button bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
+            </label>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-on-surface">Location</span>
+                <input id="plan_location" required class="w-full rounded-button bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface" />
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-on-surface">Country (ISO-2)</span>
+                <input id="plan_country" maxlength="2" required class="w-full rounded-button bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface" />
+              </label>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-on-surface">Max age (days)</span>
+                <input id="plan_days" type="number" min="1" max="180" required class="w-full rounded-button bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface" />
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-on-surface">Target postings</span>
+                <input id="plan_target" type="number" min="10" max="300" required class="w-full rounded-button bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface" />
+              </label>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm flex-wrap pt-1">
+              <span class="font-mono text-mono-sm text-on-surface-variant">Command(resume=...)</span>
+              <button id="planApproveBtn" type="submit" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-button bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors">
+                <span>Approve &amp; fetch postings</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Primary 3D Isometric Column Graph -->
+        <div class="relative flex-1 min-h-[290px] bg-surface-container-low flex flex-col">
+          <div class="px-gutter-lg pt-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <h2 id="graph-title" class="font-title text-title-sm text-on-surface">Top requested skills topology (3D)</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Drag to tilt · Hover or click any 3D bar to inspect</p>
+            </div>
+            <span id="graph-unit" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Postings</span>
+          </div>
+          <div class="relative flex-1 min-h-[240px]">
+            <canvas id="stage-3d" class="w-full h-full block cursor-pointer"></canvas>
+            <div id="node-tooltip" hidden class="pointer-events-none absolute z-20 bg-surface-container-lowest border border-outline-variant rounded-md px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs shadow-sm">
+              <span id="tooltip-title" class="font-title text-title-sm text-on-surface"></span>
+              <span id="tooltip-meta" class="font-mono text-mono-sm text-on-surface-variant tabular-nums"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary SVG Compensation / Recency Distribution Graph -->
+        <div class="border-t border-outline-variant bg-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h3 id="trend-title" class="font-title text-title-sm text-on-surface">Compensation percentiles · Annualized</h3>
+            <span id="trend-delta" class="font-mono text-mono-sm text-primary bg-surface-container-low px-gutter-sm py-gutter-xs rounded-sm tabular-nums">Preview</span>
+          </div>
+          <div class="w-full h-36">
+            <svg id="trend-svg" viewBox="0 0 460 120" class="w-full h-full overflow-visible" role="img" aria-label="Compensation distribution chart"></svg>
+          </div>
+        </div>
+
+        <!-- Docked Legend Bar -->
+        <div class="px-gutter-md py-gutter-sm border-t border-outline-variant bg-surface-container-lowest flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="w-2.5 h-2.5 rounded-sm bg-primary inline-block"></span>
+              <span class="font-body text-body-sm text-on-surface-variant">High Signal</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <span class="w-2.5 h-2.5 rounded-sm bg-secondary inline-block"></span>
+              <span class="font-body text-body-sm text-on-surface-variant">Supporting</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <span class="w-2.5 h-2.5 rounded-sm bg-tertiary inline-block"></span>
+              <span class="font-body text-body-sm text-on-surface-variant">Low Sample / Niche</span>
+            </div>
+          </div>
+          <span id="graph-source-note" class="font-mono text-mono-sm text-on-surface-variant">Preview topology</span>
+        </div>
+      </section>
+
+      <!-- Right Live Agent Brief & Evidence Inspector -->
+      <aside aria-label="Agent brief and evidence inspector" class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md justify-between">
+        <div class="flex flex-col gap-gutter-md">
+
+          <!-- Header + Export Actions -->
+          <div class="flex items-start justify-between gap-gutter-sm pb-gutter-md border-b border-outline-variant">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Executive brief</span>
+              <h2 id="briefTitle" class="font-headline text-headline-md text-on-surface truncate">Ready to scout</h2>
+              <p id="briefMeta" class="font-mono text-mono-sm text-on-surface-variant">Select a preset or enter a role &amp; location</p>
+            </div>
+            <span id="briefOutlookBadge" class="font-mono text-mono-sm text-primary bg-surface-container-low border border-outline-variant px-gutter-sm py-gutter-xs rounded-sm tabular-nums shrink-0">Idle</span>
+          </div>
+
+          <!-- View Tabs & Downloads -->
+          <div class="flex items-center justify-between gap-gutter-xs flex-wrap">
+            <div class="inline-flex gap-1 bg-surface-container-low p-1 rounded-button border border-outline-variant">
+              <button type="button" data-tab="rendered" class="tab-btn px-gutter-md py-1 rounded-sm bg-primary text-on-primary font-label text-body-sm">Brief</button>
+              <button type="button" data-tab="markdown" class="tab-btn px-gutter-md py-1 rounded-sm text-on-surface-variant font-label text-body-sm hover:text-on-surface">Markdown</button>
+              <button type="button" data-tab="json" class="tab-btn px-gutter-md py-1 rounded-sm text-on-surface-variant font-label text-body-sm hover:text-on-surface">JSON</button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="copyBtn" type="button" class="px-gutter-sm py-1 rounded-button border border-outline-variant bg-surface-container-lowest font-label text-body-sm text-on-surface hover:bg-surface-container-low">Copy</button>
+              <button id="downloadMdBtn" type="button" class="px-gutter-sm py-1 rounded-button border border-outline-variant bg-surface-container-lowest font-label text-body-sm text-on-surface hover:bg-surface-container-low">.md</button>
+              <button id="downloadJsonBtn" type="button" class="px-gutter-sm py-1 rounded-button border border-outline-variant bg-surface-container-lowest font-label text-body-sm text-on-surface hover:bg-surface-container-low">.json</button>
+            </div>
+          </div>
+
+          <!-- Formatted Brief View -->
+          <div id="tab-rendered" class="flex flex-col gap-gutter-md">
+            <article class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+              <header class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-sm text-primary" aria-hidden="true">smart_toy</span>
+                <h3 class="font-title text-title-sm text-on-surface">Agent market brief</h3>
+              </header>
+              <p id="brief-summary" class="font-body text-body-md text-on-surface-variant">
+                Submit a hiring request on the left to inspect live job demand, normalized annual compensation bands, canonicalized skills, and confidence-tagged insights.
+              </p>
+            </article>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Confidence-tagged insights</span>
+              <div id="brief-insights" class="flex flex-col gap-gutter-sm">
+                <p class="font-body text-body-sm text-on-surface-variant">Insights will appear here after analysis completes.</p>
+              </div>
+            </div>
+
+            <div id="brief-recs-wrap" hidden class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-primary uppercase">CSM Recommendations</span>
+              <div id="brief-recs" class="font-body text-body-sm text-on-surface flex flex-col gap-1"></div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Top requested skills</span>
+              <div id="brief-skills" class="flex flex-col gap-gutter-sm"></div>
+            </div>
+
+            <div id="brief-notes-wrap" hidden class="pt-gutter-sm border-t border-outline-variant font-body text-body-sm text-on-surface-variant flex flex-col gap-1"></div>
+          </div>
+
+          <!-- Raw Markdown View -->
+          <pre id="tab-markdown" hidden class="bg-inverse-surface text-inverse-on-surface rounded-md p-gutter-md font-mono text-mono-sm overflow-x-auto max-h-[540px] whitespace-pre-wrap"></pre>
+
+          <!-- Raw JSON View -->
+          <pre id="tab-json" hidden class="bg-inverse-surface text-inverse-on-surface rounded-md p-gutter-md font-mono text-mono-sm overflow-x-auto max-h-[540px] whitespace-pre-wrap"></pre>
+
+        </div>
+      </aside>
+
+    </main>
+  </div>
+
+  <!-- Architecture Graph Modal -->
+  <div id="graphModal" hidden class="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-gutter-lg">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-lg max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between gap-gutter-sm">
+        <div>
+          <h2 class="font-headline text-headline-md text-on-surface">LangGraph StateGraph Architecture</h2>
+          <p class="font-body text-body-sm text-on-surface-variant">Explicit typed state, HITL interrupts, retry cap, and Send() parallel batches</p>
+        </div>
+        <button id="closeGraphBtn" type="button" class="px-gutter-md py-gutter-xs rounded-button border border-outline-variant font-label text-label-lg hover:bg-surface-container-low">Close</button>
+      </div>
+      <div class="p-gutter-md overflow-auto bg-[#070B16] text-center">
+        <img src="/api/architecture.svg" alt="Talent Market Scout Architecture Flowchart" class="max-w-full h-auto mx-auto rounded-md" />
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" hidden class="fixed bottom-5 right-5 z-50 px-gutter-lg py-gutter-sm rounded-md bg-inverse-surface text-inverse-on-surface font-label text-label-lg shadow-md"></div>
+
+  <script>
+    (function () {
+      let currentThreadId = null;
+      let latestPayload = null;
+      let activeTab = 'rendered';
+      let activeMetric = 'skills';
+      let selectedBarIndex = 0;
+      let hoveredBarIndex = -1;
+
+      // Preview data shown cleanly before first live run
+      let liveBrief = null;
+      const PREVIEW_BARS = {
+        skills: [
+          { label: 'SQL', full: 'SQL', val: 82, meta: 'Preview signal', category: 'core' },
+          { label: 'Python', full: 'Python', val: 74, meta: 'Preview signal', category: 'core' },
+          { label: 'Power BI', full: 'Power BI', val: 58, meta: 'Preview signal', category: 'cloud' },
+          { label: 'Tableau', full: 'Tableau', val: 49, meta: 'Preview signal', category: 'cloud' },
+          { label: 'Snowflake', full: 'Snowflake', val: 38, meta: 'Preview signal', category: 'cloud' },
+          { label: 'dbt', full: 'dbt', val: 26, meta: 'Preview signal', category: 'shortage' }
+        ],
+        employers: [
+          { label: 'Employer A', full: 'Top Hiring Employer A', val: 12, meta: 'Preview volume', category: 'core' },
+          { label: 'Employer B', full: 'Top Hiring Employer B', val: 9, meta: 'Preview volume', category: 'core' },
+          { label: 'Employer C', full: 'Top Hiring Employer C', val: 6, meta: 'Preview volume', category: 'cloud' },
+          { label: 'Employer D', full: 'Top Hiring Employer D', val: 4, meta: 'Preview volume', category: 'cloud' },
+          { label: 'Employer E', full: 'Top Hiring Employer E', val: 2, meta: 'Preview volume', category: 'shortage' }
+        ],
+        salary: [
+          { label: 'Min', full: 'Minimum Disclosed', val: 85, meta: 'Preview ($85k)', category: 'cloud' },
+          { label: 'P25', full: '25th Percentile', val: 112, meta: 'Preview ($112k)', category: 'cloud' },
+          { label: 'Median', full: 'Market Median', val: 138, meta: 'Preview ($138k)', category: 'core' },
+          { label: 'P75', full: '75th Percentile', val: 165, meta: 'Preview ($165k)', category: 'core' },
+          { label: 'Max', full: 'Maximum Disclosed', val: 210, meta: 'Preview ($210k)', category: 'shortage' }
+        ]
+      };
+
+      const COLORS = {
+        core: { front: '#00652C', side: '#004A20', top: '#228844' },
+        cloud: { front: '#006A61', side: '#004B44', top: '#29A195' },
+        shortage: { front: '#97344A', side: '#6E2233', top: '#C05369' },
+        grid: '#D6DCD3',
+        gridMajor: '#BECABC',
+        floor: '#E4EAE1',
+        axisText: '#3F493F',
+        valueText: '#181D17'
+      };
+
+      const el = (id) => document.getElementById(id);
+      const canvas = el('stage-3d');
+      const ctx = canvas.getContext('2d');
+      const tooltip = el('node-tooltip');
+      const tooltipTitle = el('tooltip-title');
+      const tooltipMeta = el('tooltip-meta');
+
+      let tilt = { dx: 14, dy: -10, targetDx: 14, targetDy: -10 };
+      let animHeights = {};
+      let barHitBoxes = [];
+
+      function showToast(msg) {
+        const t = el('toast');
+        t.textContent = msg;
+        t.hidden = false;
+        setTimeout(() => { t.hidden = true; }, 2400);
+      }
+
+      function setHeaderStatus(mode, text) {
+        const dot = el('agentStatusDot');
+        el('agentStatusText').textContent = text;
+        dot.className = 'w-2 h-2 rounded-full inline-block';
+        if (mode === 'running') dot.classList.add('bg-primary', 'pulse-dot');
+        else if (mode === 'paused') dot.classList.add('bg-warning', 'pulse-dot');
+        else dot.classList.add('bg-primary');
+      }
+
+      const STEP_ORDER = ['intake', 'clarity', 'clarify', 'plan', 'fetch', 'batch', 'brief'];
+      function setPipelineStates(map) {
+        STEP_ORDER.forEach((step) => {
+          const node = document.querySelector(`.p-step[data-step="${step}"]`);
+          if (!node) return;
+          const dot = node.querySelector('.p-dot');
+          const st = map[step] || 'idle';
+          node.className = 'p-step flex items-center justify-between px-gutter-sm py-1.5 rounded-md border transition-colors';
+          if (st === 'done') {
+            node.classList.add('border-primary', 'bg-surface-container-lowest');
+            dot.textContent = '✓';
+            dot.className = 'p-dot font-mono text-mono-sm text-primary font-semibold';
+          } else if (st === 'paused') {
+            node.classList.add('border-warning', 'bg-surface-container-low');
+            dot.textContent = 'PAUSE';
+            dot.className = 'p-dot font-mono text-mono-sm text-warning font-semibold';
+          } else if (st === 'active') {
+            node.classList.add('border-primary', 'bg-surface-variant');
+            dot.textContent = '...';
+            dot.className = 'p-dot font-mono text-mono-sm text-primary font-semibold';
+          } else if (st === 'skipped') {
+            node.classList.add('border-outline-variant', 'bg-surface-container-low', 'opacity-50');
+            dot.textContent = 'skip';
+            dot.className = 'p-dot font-mono text-mono-sm text-on-surface-variant';
+          } else {
+            node.classList.add('border-outline-variant', 'bg-surface-container-low');
+            dot.textContent = '•';
+            dot.className = 'p-dot font-mono text-mono-sm text-on-surface-variant';
+          }
+        });
+      }
+
+      // Work mode chips
+      function setWorkMode(val) {
+        el('work_mode').value = val;
+        document.querySelectorAll('.wm-chip').forEach((b) => {
+          const on = b.dataset.val === val;
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          b.className = on
+            ? 'wm-chip px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary border border-primary font-label text-body-sm transition-colors duration-state-change'
+            : 'wm-chip px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant font-label text-body-sm hover:bg-surface-container-low transition-colors duration-state-change';
+        });
+      }
+      document.querySelectorAll('.wm-chip').forEach((b) => {
+        b.addEventListener('click', () => setWorkMode(b.dataset.val));
+      });
+
+      // Graph Modal
+      el('btn-view-graph').addEventListener('click', () => { el('graphModal').hidden = false; });
+      el('closeGraphBtn').addEventListener('click', () => { el('graphModal').hidden = true; });
+      el('graphModal').addEventListener('click', (e) => {
+        if (e.target === el('graphModal')) el('graphModal').hidden = true;
+      });
+
+      // Preferences from LangGraph Store
+      async function refreshPreferences() {
+        const uid = el('user_id').value.trim() || 'default';
+        try {
+          const res = await fetch(`/api/preferences/${encodeURIComponent(uid)}`);
+          const data = await res.json();
+          const entries = Object.entries(data.preferences || {});
+          el('memoryPill').textContent = entries.length
+            ? `Store (${uid}): ${entries.map(([k, v]) => `${k}=${v}`).join(', ')}`
+            : `Store (${uid}): empty`;
+        } catch {
+          el('memoryPill').textContent = 'Store: ready';
+        }
+      }
+      el('user_id').addEventListener('change', refreshPreferences);
+      refreshPreferences();
+
+      // Presets
+      el('presetClear').addEventListener('click', () => {
+        el('role').value = 'Data Analyst';
+        el('location').value = 'Bangalore';
+        el('seniority').value = '';
+        setWorkMode('');
+        el('currency').value = 'INR';
+        el('auto_approve_plan').checked = true;
+        showToast('Loaded preset: Data Analyst, Bangalore');
+      });
+      el('presetAmbiguous').addEventListener('click', () => {
+        el('role').value = 'Engineer';
+        el('location').value = 'Texas';
+        el('seniority').value = '';
+        setWorkMode('');
+        el('currency').value = '';
+        el('auto_approve_plan').checked = false;
+        showToast('Loaded preset: Engineer, Texas (HITL)');
+      });
+
+      // Header Run button triggers the form
+      el('btn-market-scan').addEventListener('click', () => {
+        if (!el('role').value.trim() || !el('location').value.trim()) {
+          el('presetClear').click();
+        }
+        el('scoutForm').requestSubmit();
+      });
+
+      function showError(msg) {
+        el('errorBox').textContent = msg;
+        el('errorBox').hidden = false;
+        setHeaderStatus('idle', 'Error');
+      }
+      function clearError() { el('errorBox').hidden = true; }
+
+      function setLoading(isLoading, text = 'Running LangGraph agent...') {
+        el('statusText').textContent = text;
+        el('statusBar').hidden = !isLoading;
+        el('startBtn').disabled = isLoading;
+        el('clarifySubmitBtn').disabled = isLoading;
+        el('planApproveBtn').disabled = isLoading;
+        if (isLoading) setHeaderStatus('running', 'Running...');
+      }
+
+      // 3D Chart Data Extraction
+      function getChartConfig() {
+        if (!liveBrief) {
+          const bars = PREVIEW_BARS[activeMetric];
+          const titles = {
+            skills: ['Top requested skills topology (3D)', 'Postings (Preview)'],
+            employers: ['Top hiring employers (3D)', 'Openings (Preview)'],
+            salary: ['Annualized salary percentiles (3D)', 'USD k (Preview)']
+          };
+          return {
+            title: titles[activeMetric][0],
+            unit: titles[activeMetric][1],
+            bars,
+            formatVal: (b) => activeMetric === 'salary' ? `$${Math.round(b.val)}k` : `${b.val}`
+          };
+        }
+
+        const m = liveBrief.metrics;
+        if (activeMetric === 'employers') {
+          const emps = (m.top_employers || []).slice(0, 7);
+          const bars = emps.length ? emps.map((e, i) => ({
+            label: e.company.length > 12 ? e.company.slice(0, 11) + '…' : e.company,
+            full: e.company,
+            val: e.posting_count,
+            meta: `${e.posting_count} active postings`,
+            category: i < 2 ? 'core' : (i < 5 ? 'cloud' : 'shortage')
+          })) : [{ label: 'None', full: 'No employers identified', val: 1, meta: '0 identified', category: 'shortage' }];
+          return {
+            title: `Top hiring employers · ${liveBrief.location} (3D)`,
+            unit: 'Open postings',
+            bars,
+            formatVal: (b) => `${b.val}`
+          };
+        }
+
+        if (activeMetric === 'salary') {
+          const cur = m.target_currency || 'USD';
+          if (m.salary_median === null) {
+            return {
+              title: `Annualized salary percentiles (${cur})`,
+              unit: cur,
+              bars: [{ label: 'Undisclosed', full: 'No salary disclosures', val: 1, meta: '0 disclosed postings', category: 'shortage' }],
+              formatVal: () => 'N/A'
+            };
+          }
+          const fmt = (v) => v >= 100000 ? `${(v / 1000).toFixed(0)}k` : `${Math.round(v / 1000)}k`;
+          const bars = [
+            { label: 'Min', full: 'Minimum Disclosed', val: m.salary_min, meta: `${cur} ${Math.round(m.salary_min).toLocaleString()}`, category: 'cloud' },
+            { label: 'P25', full: '25th Percentile', val: m.salary_p25, meta: `${cur} ${Math.round(m.salary_p25).toLocaleString()}`, category: 'cloud' },
+            { label: 'Median', full: 'Market Median', val: m.salary_median, meta: `${cur} ${Math.round(m.salary_median).toLocaleString()}`, category: 'core' },
+            { label: 'P75', full: '75th Percentile', val: m.salary_p75, meta: `${cur} ${Math.round(m.salary_p75).toLocaleString()}`, category: 'core' },
+            { label: 'Max', full: 'Maximum Disclosed', val: m.salary_max, meta: `${cur} ${Math.round(m.salary_max).toLocaleString()}`, category: 'shortage' }
+          ];
+          return {
+            title: `Annualized compensation band (${cur}, 3D)`,
+            unit: `${cur} / yr`,
+            bars,
+            formatVal: (b) => fmt(b.val)
+          };
+        }
+
+        const skills = (m.top_skills || []).slice(0, 7);
+        const bars = skills.length ? skills.map((s, i) => ({
+          label: s.skill.length > 11 ? s.skill.slice(0, 10) + '…' : s.skill,
+          full: s.skill,
+          val: s.posting_count,
+          meta: `${s.posting_count} postings (${s.share_pct}%)`,
+          category: s.posting_count >= 15 ? 'core' : (s.posting_count >= 5 ? 'cloud' : 'shortage')
+        })) : [{ label: 'None', full: 'No skills extracted', val: 1, meta: '0 skills', category: 'shortage' }];
+        return {
+          title: `Top requested skills · ${liveBrief.role} (3D)`,
+          unit: 'Postings',
+          bars,
+          formatVal: (b) => `${b.val}`
+        };
+      }
+
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(220, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function drawScene() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const w = rect.width;
+        const h = rect.height;
+
+        tilt.dx += (tilt.targetDx - tilt.dx) * 0.14;
+        tilt.dy += (tilt.targetDy - tilt.dy) * 0.14;
+
+        ctx.clearRect(0, 0, w, h);
+
+        const cfg = getChartConfig();
+        el('graph-title').textContent = cfg.title;
+        el('graph-unit').textContent = cfg.unit;
+
+        const bars = cfg.bars;
+        const maxVal = Math.max(1, ...bars.map(b => b.val)) * 1.12;
+        const padLeft = 52;
+        const padRight = 24;
+        const padTop = 26;
+        const padBottom = 40;
+        const plotW = Math.max(120, w - padLeft - padRight);
+        const plotH = Math.max(100, h - padTop - padBottom);
+        const baseY = padTop + plotH;
+        const dx = tilt.dx;
+        const dy = tilt.dy;
+
+        // Floor
+        ctx.fillStyle = COLORS.floor;
+        ctx.beginPath();
+        ctx.moveTo(padLeft, baseY);
+        ctx.lineTo(padLeft + plotW, baseY);
+        ctx.lineTo(padLeft + plotW + dx, baseY + dy);
+        ctx.lineTo(padLeft + dx, baseY + dy);
+        ctx.closePath();
+        ctx.fill();
+
+        // Gridlines
+        ctx.font = '500 10px "Geist Mono", monospace';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        [0.25, 0.5, 0.75, 1.0].forEach((r) => {
+          const y = baseY - r * plotH;
+          ctx.strokeStyle = COLORS.grid;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(padLeft, y);
+          ctx.lineTo(padLeft + dx, y + dy);
+          ctx.lineTo(padLeft + plotW + dx, y + dy);
+          ctx.stroke();
+
+          const rawTick = r * maxVal;
+          const lbl = rawTick >= 1000 ? `${Math.round(rawTick / 1000)}k` : `${Math.round(rawTick)}`;
+          ctx.fillStyle = COLORS.axisText;
+          ctx.fillText(lbl, padLeft - 8, y);
+        });
+
+        ctx.strokeStyle = COLORS.gridMajor;
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.moveTo(padLeft, baseY);
+        ctx.lineTo(padLeft + plotW, baseY);
+        ctx.stroke();
+
+        barHitBoxes = [];
+        const slotW = plotW / Math.max(1, bars.length);
+        const barW = Math.min(36, Math.max(16, slotW * 0.48));
+
+        bars.forEach((b, idx) => {
+          const key = `${activeMetric}_${idx}_${b.label}`;
+          const norm = Math.max(0.06, Math.min(1, b.val / maxVal));
+          const targetH = norm * (plotH - 12);
+          animHeights[key] = (animHeights[key] || 0) + (targetH - (animHeights[key] || 0)) * 0.16;
+          const bh = animHeights[key];
+
+          const bx = padLeft + idx * slotW + (slotW - barW) * 0.5;
+          const by = baseY - bh;
+          const isSelected = idx === selectedBarIndex;
+          const isHovered = idx === hoveredBarIndex;
+          const palette = COLORS[b.category] || COLORS.core;
+
+          ctx.fillStyle = 'rgba(24, 29, 23, 0.08)';
+          ctx.beginPath();
+          ctx.moveTo(bx + barW, baseY);
+          ctx.lineTo(bx + barW + dx * 0.9, baseY + dy * 0.9);
+          ctx.lineTo(bx + dx * 0.9, baseY + dy * 0.9);
+          ctx.lineTo(bx, baseY);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = palette.side;
+          ctx.beginPath();
+          ctx.moveTo(bx + barW, by);
+          ctx.lineTo(bx + barW + dx, by + dy);
+          ctx.lineTo(bx + barW + dx, baseY + dy);
+          ctx.lineTo(bx + barW, baseY);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = palette.top;
+          ctx.beginPath();
+          ctx.moveTo(bx, by);
+          ctx.lineTo(bx + dx, by + dy);
+          ctx.lineTo(bx + barW + dx, by + dy);
+          ctx.lineTo(bx + barW, by);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = palette.front;
+          ctx.fillRect(bx, by, barW, bh);
+
+          if (isSelected || isHovered) {
+            ctx.strokeStyle = '#181D17';
+            ctx.lineWidth = isSelected ? 1.75 : 1;
+            ctx.strokeRect(bx - 1, by - 1, barW + 2, bh + 2);
+          }
+
+          ctx.font = isSelected ? '600 11px "Geist Mono", monospace' : '500 10px "Geist Mono", monospace';
+          ctx.fillStyle = isSelected ? palette.front : COLORS.valueText;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+          ctx.fillText(cfg.formatVal(b), bx + barW / 2 + dx * 0.45, by + dy - 4);
+
+          ctx.font = isSelected ? '600 10.5px "Geist", sans-serif' : '500 10px "Geist", sans-serif';
+          ctx.fillStyle = isSelected ? palette.front : COLORS.axisText;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.fillText(b.label, bx + barW / 2, baseY + 10);
+
+          barHitBoxes.push({
+            idx,
+            bar: b,
+            x: bx - 4,
+            y: by + dy - 4,
+            w: barW + Math.abs(dx) + 8,
+            h: bh + Math.abs(dy) + 12
+          });
+        });
+
+        requestAnimationFrame(drawScene);
+      }
+
+      function renderSecondarySvg(brief) {
+        const svg = el('trend-svg');
+        let pts, labels, title, delta, unitFmt;
+        if (!brief || brief.metrics.salary_median === null) {
+          const total = brief ? brief.metrics.total_relevant : 71;
+          const d30 = brief ? brief.metrics.posted_last_30_days : 62;
+          const d7 = brief ? brief.metrics.posted_last_7_days : 29;
+          pts = [d7, d30, total];
+          labels = ['Last 7d', 'Last 30d', 'Total relevant'];
+          title = brief ? `Posting recency & volume · ${brief.role}` : 'Posting recency & volume (Preview)';
+          delta = brief ? `${brief.metrics.total_relevant} analysed` : 'Preview';
+          unitFmt = (v) => `${Math.round(v)}`;
+        } else {
+          const m = brief.metrics;
+          const cur = m.target_currency;
+          pts = [m.salary_min, m.salary_p25, m.salary_median, m.salary_p75, m.salary_max];
+          labels = ['Min', 'P25', 'Median', 'P75', 'Max'];
+          title = `Salary distribution (${cur}) · ${brief.role}`;
+          delta = `${m.salary_disclosed_count}/${m.total_relevant} disclosed`;
+          unitFmt = (v) => v >= 1000 ? `${Math.round(v / 1000)}k` : `${Math.round(v)}`;
+        }
+
+        const minV = Math.min(...pts) * 0.85;
+        const maxV = Math.max(...pts, minV + 1) * 1.05;
+        const padL = 42, padR = 18, padT = 16, padB = 22;
+        const W = 460 - padL - padR;
+        const H = 120 - padT - padB;
+        const strokeColor = '#00652C';
+
+        const coords = pts.map((v, i) => ({
+          x: padL + (i / Math.max(1, pts.length - 1)) * W,
+          y: padT + H - ((v - minV) / Math.max(1, maxV - minV)) * H,
+          lbl: labels[i]
+        }));
+
+        const linePath = coords.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+        const areaPath = `${linePath} L ${coords[coords.length - 1].x.toFixed(1)} ${padT + H} L ${coords[0].x.toFixed(1)} ${padT + H} Z`;
+
+        const gridLines = [0, 0.5, 1].map((r) => {
+          const y = (padT + H - r * H).toFixed(1);
+          const v = minV + r * (maxV - minV);
+          return `
+            <line x1="${padL}" y1="${y}" x2="${padL + W}" y2="${y}" stroke="#E4EAE1" stroke-width="1" />
+            <text x="${padL - 6}" y="${y}" text-anchor="end" dominant-baseline="middle" fill="#3F493F" font-size="10" font-family="Geist Mono, monospace">${unitFmt(v)}</text>
+          `;
+        }).join('');
+
+        const xLabels = coords.map(p => `
+          <text x="${p.x.toFixed(1)}" y="${padT + H + 14}" text-anchor="middle" fill="#3F493F" font-size="10" font-family="Geist Mono, monospace">${p.lbl}</text>
+        `).join('');
+
+        const dots = coords.map((p, i) => `
+          <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${i === Math.floor(coords.length / 2) ? 4.5 : 3.5}" fill="#FFFFFF" stroke="${strokeColor}" stroke-width="2" />
+        `).join('');
+
+        svg.innerHTML = `
+          <defs>
+            <linearGradient id="trendGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${strokeColor}" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="${strokeColor}" stop-opacity="0.01" />
+            </linearGradient>
+          </defs>
+          ${gridLines}
+          <path d="${areaPath}" fill="url(#trendGrad)" />
+          <path d="${linePath}" fill="none" stroke="${strokeColor}" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+          ${dots}
+          ${xLabels}
+        `;
+        el('trend-title').textContent = title;
+        el('trend-delta').textContent = delta;
+      }
+
+      // Pointer tilt & bar hit testing
+      let dragging = false, dragMoved = false, lastX = 0, lastY = 0;
+      canvas.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        dragMoved = false;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        canvas.setPointerCapture(e.pointerId);
+      });
+      canvas.addEventListener('pointermove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        if (dragging) {
+          const dx = e.clientX - lastX;
+          const dy = e.clientY - lastY;
+          if (Math.abs(dx) + Math.abs(dy) > 3) dragMoved = true;
+          tilt.targetDx = Math.max(6, Math.min(26, tilt.targetDx + dx * 0.12));
+          tilt.targetDy = Math.max(-20, Math.min(-4, tilt.targetDy + dy * 0.1));
+          lastX = e.clientX;
+          lastY = e.clientY;
+          tooltip.hidden = true;
+          return;
+        }
+        let hit = null;
+        for (let i = barHitBoxes.length - 1; i >= 0; i--) {
+          const b = barHitBoxes[i];
+          if (mx >= b.x && mx <= b.x + b.w && my >= b.y && my <= b.y + b.h) { hit = b; break; }
+        }
+        if (hit) {
+          hoveredBarIndex = hit.idx;
+          tooltipTitle.textContent = hit.bar.full;
+          tooltipMeta.textContent = hit.bar.meta;
+          tooltip.style.left = `${Math.min(rect.width - 200, Math.max(8, mx + 12))}px`;
+          tooltip.style.top = `${Math.max(8, my - 38)}px`;
+          tooltip.hidden = false;
+        } else {
+          hoveredBarIndex = -1;
+          tooltip.hidden = true;
+        }
+      });
+      canvas.addEventListener('pointerup', (e) => {
+        if (!dragMoved) {
+          const rect = canvas.getBoundingClientRect();
+          const mx = e.clientX - rect.left;
+          const my = e.clientY - rect.top;
+          for (let i = barHitBoxes.length - 1; i >= 0; i--) {
+            const b = barHitBoxes[i];
+            if (mx >= b.x && mx <= b.x + b.w && my >= b.y && my <= b.y + b.h) {
+              selectedBarIndex = b.idx;
+              break;
+            }
+          }
+        }
+        dragging = false;
+      });
+
+      document.querySelectorAll('.preset-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeMetric = btn.dataset.metric || 'skills';
+          selectedBarIndex = 0;
+          document.querySelectorAll('.preset-chip').forEach((b) => {
+            const on = b === btn;
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            b.classList.toggle('bg-primary', on);
+            b.classList.toggle('text-on-primary', on);
+            b.classList.toggle('border-primary', on);
+            b.classList.toggle('bg-surface-container-lowest', !on);
+            b.classList.toggle('text-on-surface-variant', !on);
+            b.classList.toggle('border-outline-variant', !on);
+          });
+        });
+      });
+
+      el('btn-reset-camera').addEventListener('click', () => { tilt.targetDx = 14; tilt.targetDy = -10; });
+      el('btn-zoom-in').addEventListener('click', () => { tilt.targetDx = Math.min(26, tilt.targetDx + 4); tilt.targetDy = Math.max(-20, tilt.targetDy - 3); });
+      el('btn-zoom-out').addEventListener('click', () => { tilt.targetDx = Math.max(6, tilt.targetDx - 4); tilt.targetDy = Math.min(-4, tilt.targetDy + 3); });
+
+      function handleAgentResponse(data) {
+        latestPayload = data;
+        currentThreadId = data.thread_id;
+        el('clarifyCard').hidden = true;
+        el('planCard').hidden = true;
+
+        if (data.status === 'interrupted') {
+          const intr = data.interrupt || {};
+          if (intr.type === 'clarification') {
+            setHeaderStatus('paused', 'Paused: Clarification');
+            setPipelineStates({ intake: 'done', clarity: 'done', clarify: 'paused' });
+            el('clarifyReason').textContent = intr.reasoning || 'Please clarify these details:';
+            const container = el('clarifyQuestions');
+            container.innerHTML = '';
+            (intr.questions || []).forEach((q, idx) => {
+              const wrap = document.createElement('label');
+              wrap.className = 'flex flex-col gap-gutter-xs';
+              wrap.innerHTML = `<span class="font-label text-label-lg text-on-surface">${idx + 1}. ${q}</span><input id="q_${idx}" required placeholder="Enter your answer..." class="w-full rounded-button bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" />`;
+              container.appendChild(wrap);
+            });
+            el('clarifyCard').hidden = false;
+          } else if (intr.type === 'plan_approval') {
+            setHeaderStatus('paused', 'Paused: Plan Approval');
+            setPipelineStates({ intake: 'done', clarity: 'done', clarify: 'done', plan: 'paused' });
+            const plan = intr.search_plan || {};
+            el('plan_titles').value = (plan.title_variants || []).join('\n');
+            el('plan_location').value = plan.location || '';
+            el('plan_country').value = plan.country_code || 'us';
+            el('plan_days').value = plan.date_range_days || 30;
+            el('plan_target').value = plan.target_postings || 50;
+            el('planCard').hidden = false;
+          }
+          refreshPreferences();
+          return;
+        }
+
+        if (data.status === 'completed' && data.brief) {
+          liveBrief = data.brief;
+          const rn = liveBrief.run_notes || {};
+          setHeaderStatus('idle', 'Brief Ready');
+          setPipelineStates({
+            intake: 'done',
+            clarity: 'done',
+            clarify: (rn.questions_asked || []).length ? 'done' : 'skipped',
+            plan: 'done',
+            fetch: 'done',
+            batch: 'done',
+            brief: 'done',
+          });
+          renderBrief(liveBrief, data.brief_markdown || '');
+          refreshPreferences();
+        }
+      }
+
+      function confidenceBadgeClass(tag) {
+        if (tag === 'High') return 'text-primary bg-surface-container-low border-primary';
+        if (tag === 'Medium') return 'text-warning bg-surface-container-low border-warning';
+        return 'text-tertiary bg-tertiary-container border-tertiary';
+      }
+
+      function renderBrief(brief, markdown) {
+        const m = brief.metrics;
+        const rn = brief.run_notes || {};
+        const cur = m.target_currency || 'USD';
+
+        // Top 4 KPI Cards
+        el('kpi-openings').textContent = `${m.total_relevant}`;
+        el('kpi-openings-badge').textContent = `${rn.batches_processed} batch(es)`;
+        el('kpi-openings-sub').textContent = `${m.total_deduplicated} deduped / ${m.total_fetched_raw} raw`;
+
+        el('kpi-salary').textContent = m.salary_median !== null ? `${cur} ${Math.round(m.salary_median).toLocaleString()}` : 'Undisclosed';
+        el('kpi-salary-badge').textContent = `${cur} annual`;
+        el('kpi-salary-sub').textContent = m.salary_p25 !== null ? `IQR: ${cur} ${Math.round(m.salary_p25).toLocaleString()} – ${Math.round(m.salary_p75).toLocaleString()}` : '0 pay disclosures';
+
+        el('kpi-disclosure').textContent = `${Math.round((m.salary_disclosure_rate || 0) * 100)}%`;
+        el('kpi-disclosure-badge').textContent = `${m.salary_disclosed_count}/${m.total_relevant}`;
+        el('kpi-disclosure-sub').textContent = `Median age: ${m.median_age_days ?? 'N/A'} days`;
+
+        el('kpi-outlook').textContent = brief.hiring_outlook.label;
+        el('kpi-outlook-badge').textContent = `${rn.search_retries} retries`;
+        el('kpi-outlook-sub').textContent = brief.hiring_outlook.reason;
+
+        // Brief Inspector
+        el('briefTitle').textContent = `${brief.role} — ${brief.location}`;
+        el('briefMeta').textContent = `${brief.generated_at} · ${currentThreadId.slice(0, 8)}`;
+        el('briefOutlookBadge').textContent = brief.hiring_outlook.label;
+        el('brief-summary').textContent = brief.summary;
+        el('graph-source-note').textContent = `Sources: ${(rn.sources_used || []).join(', ') || 'none'}`;
+
+        el('brief-insights').innerHTML = (brief.insights || []).map(item => `
+          <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="font-title text-title-sm text-on-surface">${item.dimension}</span>
+              <span class="font-mono text-mono-sm border px-gutter-sm py-0.5 rounded-sm tabular-nums ${confidenceBadgeClass(item.confidence)}">${item.confidence} · ${item.posting_count}</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface">${item.finding}</p>
+            <p class="font-body text-body-sm text-on-surface-variant">Basis: ${item.rationale}</p>
+          </div>
+        `).join('');
+
+        el('brief-recs').innerHTML = `
+          <div><strong>Suggested title:</strong> ${brief.recommendations.suggested_job_title}</div>
+          <div><strong>Salary band:</strong> ${brief.recommendations.salary_band}</div>
+          <div><strong>Lead skills:</strong> ${(brief.recommendations.top_skills_to_lead || []).join(', ') || 'N/A'}</div>
+          <div><strong>Sourcing notes:</strong> ${brief.recommendations.sourcing_notes}</div>
+        `;
+        el('brief-recs-wrap').hidden = false;
+
+        el('brief-skills').innerHTML = (m.top_skills || []).slice(0, 6).map(s => `
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-sm text-on-surface">${s.skill}</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">${s.posting_count} (${s.share_pct}%)</span>
+            </div>
+            <div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+              <div class="h-full bg-primary rounded-full" style="width: ${Math.min(100, Math.max(4, s.share_pct))}%"></div>
+            </div>
+          </div>
+        `).join('');
+
+        const qaStr = (rn.questions_asked || []).length
+          ? rn.questions_asked.map((q, i) => `Q: ${q} → A: ${(rn.answers_given || [])[i] || ''}`).join(' | ')
+          : 'None required';
+        el('brief-notes-wrap').innerHTML = `
+          <div><strong>Sources:</strong> ${(rn.sources_used || []).join(', ') || 'None'} · <strong>Batches:</strong> ${rn.batches_processed} · <strong>Plan approved:</strong> ${rn.plan_approved_by_user ? 'Yes' : 'Auto'}</div>
+          <div><strong>Clarifications:</strong> ${qaStr}</div>
+          ${(rn.assumptions || []).length ? `<div><strong>Assumptions:</strong> ${rn.assumptions.join('; ')}</div>` : ''}
+          ${(rn.warnings || []).length ? `<div class="text-warning"><strong>Warnings:</strong> ${rn.warnings.join('; ')}</div>` : ''}
+        `;
+        el('brief-notes-wrap').hidden = false;
+
+        el('tab-markdown').textContent = markdown;
+        el('tab-json').textContent = JSON.stringify(brief, null, 2);
+
+        animHeights = {};
+        renderSecondarySvg(brief);
+      }
+
+      el('scoutForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearError();
+        setPipelineStates({ intake: 'done', clarity: 'active' });
+        setLoading(true, 'Evaluating request clarity & Store preferences...');
+        try {
+          const res = await fetch('/api/runs', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              role: el('role').value.trim(),
+              location: el('location').value.trim(),
+              seniority: el('seniority').value.trim() || null,
+              work_mode: el('work_mode').value || null,
+              currency: el('currency').value.trim() || null,
+              user_id: el('user_id').value.trim() || 'default',
+              notes: el('notes').value.trim() || null,
+              auto_approve_plan: el('auto_approve_plan').checked,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.detail || 'Request failed');
+          handleAgentResponse(data);
+        } catch (err) {
+          showError(err.message);
+        } finally {
+          setLoading(false);
+        }
+      });
+
+      el('clarifyForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearError();
+        const answers = Array.from(el('clarifyQuestions').querySelectorAll('input')).map(i => i.value.trim());
+        setPipelineStates({ intake: 'done', clarity: 'done', clarify: 'done', plan: 'active' });
+        setLoading(true, 'Resuming thread via Command(resume=...)...');
+        try {
+          const res = await fetch(`/api/runs/${currentThreadId}/resume`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ resume: { answers } }),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.detail || 'Resume failed');
+          handleAgentResponse(data);
+        } catch (err) {
+          showError(err.message);
+        } finally {
+          setLoading(false);
+        }
+      });
+
+      el('planForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearError();
+        const variants = el('plan_titles').value.split(/\n+/).map(s => s.trim()).filter(Boolean);
+        setPipelineStates({ intake: 'done', clarity: 'done', clarify: 'done', plan: 'done', fetch: 'active', batch: 'active' });
+        setLoading(true, 'Fetching live postings & running Send() parallel batches...');
+        try {
+          const res = await fetch(`/api/runs/${currentThreadId}/resume`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              resume: {
+                approved: true,
+                title_variants: variants,
+                location: el('plan_location').value.trim(),
+                country_code: el('plan_country').value.trim().toLowerCase(),
+                date_range_days: Number(el('plan_days').value),
+                target_postings: Number(el('plan_target').value),
+              },
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.detail || 'Plan approval resume failed');
+          handleAgentResponse(data);
+        } catch (err) {
+          showError(err.message);
+        } finally {
+          setLoading(false);
+        }
+      });
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeTab = btn.dataset.tab;
+          document.querySelectorAll('.tab-btn').forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle('bg-primary', on);
+            b.classList.toggle('text-on-primary', on);
+            b.classList.toggle('text-on-surface-variant', !on);
+          });
+          el('tab-rendered').hidden = activeTab !== 'rendered';
+          el('tab-markdown').hidden = activeTab !== 'markdown';
+          el('tab-json').hidden = activeTab !== 'json';
+        });
+      });
+
+      el('copyBtn').addEventListener('click', async () => {
+        if (!latestPayload?.brief) return showToast('Run a market scan first');
+        const text = activeTab === 'json' ? JSON.stringify(latestPayload.brief, null, 2) : (latestPayload.brief_markdown || '');
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(activeTab === 'json' ? 'Copied JSON brief' : 'Copied Markdown brief');
+        } catch {
+          showToast('Clipboard unavailable');
+        }
+      });
+
+      function downloadFile(name, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      el('downloadMdBtn').addEventListener('click', () => {
+        if (!latestPayload?.brief_markdown) return showToast('Run a market scan first');
+        downloadFile('market_brief.md', latestPayload.brief_markdown, 'text/markdown');
+      });
+
+      el('downloadJsonBtn').addEventListener('click', () => {
+        if (!latestPayload?.brief) return showToast('Run a market scan first');
+        downloadFile('market_brief.json', JSON.stringify(latestPayload.brief, null, 2), 'application/json');
+      });
+
+      renderSecondarySvg(null);
+      requestAnimationFrame(drawScene);
+    })();
+  </script>
+</body>
+</html>

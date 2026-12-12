@@ -1,0 +1,196 @@
+{
+  "role": "Data Analyst",
+  "location": "Bangalore, India",
+  "generated_at": "2026-12-12T14:21:48Z",
+  "summary": "The talent market for Data Analyst in Bangalore demonstrates robust momentum with 81 active postings recorded over the last 30 days. Pay transparency remains low at 8.6 percent disclosure, while technical demand concentrates heavily on core foundational tools like SQL and Business Intelligence.",
+  "insights": [
+    {
+      "dimension": "Demand & Volume",
+      "finding": "There are 81 relevant postings recorded in the last 30 days indicating active market demand in Bangalore.",
+      "confidence": "High",
+      "posting_count": 81,
+      "rationale": "High confidence applies because the posting count meets or exceeds the threshold of 25 relevant postings."
+    },
+    {
+      "dimension": "Compensation",
+      "finding": "Only 7 postings disclosed salary details, reflecting a limited pay transparency rate of 8.6 percent.",
+      "confidence": "Medium",
+      "posting_count": 7,
+      "rationale": "Medium confidence applies because the pay-disclosing posting count falls within the range of 5 to 14."
+    },
+    {
+      "dimension": "Skills",
+      "finding": "SQL is the top required skill appearing in 15 relevant postings.",
+      "confidence": "Medium",
+      "posting_count": 15,
+      "rationale": "Backed by 15 posting(s); threshold assigns Medium confidence."
+    },
+    {
+      "dimension": "Skills",
+      "finding": "Business Intelligence and Data Science appear as top required competencies across 9 relevant postings each.",
+      "confidence": "Medium",
+      "posting_count": 9,
+      "rationale": "Medium confidence applies because the posting count falls within the range of 8 to 24 relevant postings."
+    }
+  ],
+  "recommendations": {
+    "suggested_job_title": "Data Analyst",
+    "salary_band": "INR 1,100,000 to INR 1,775,000 (Median: INR 1,450,000)",
+    "top_skills_to_lead": [
+      "SQL",
+      "Business Intelligence",
+      "Data Science",
+      "Data Analysis",
+      "AI"
+    ],
+    "sourcing_notes": "Due to low salary transparency across the market, offering competitive market rates and highlighting growth opportunities will improve application conversion rates."
+  },
+  "hiring_outlook": {
+    "label": "Competitive",
+    "reason": "Moderate volume of active listings combined with low salary transparency creates a competitive candidate landscape."
+  },
+  "metrics": {
+    "total_fetched_raw": 177,
+    "total_deduplicated": 150,
+    "total_relevant": 81,
+    "posted_last_7_days": 33,
+    "posted_last_30_days": 81,
+    "median_age_days": 8.0,
+    "recency_summary": "33/81 posted in the last 7 days; 81/81 in the last 30 days (median age: 8 days).",
+    "top_employers": [
+      {
+        "company": "Eurofins GSC IT DC",
+        "posting_count": 5
+      },
+      {
+        "company": "Amazon",
+        "posting_count": 4
+      },
+      {
+        "company": "Smiths Detection",
+        "posting_count": 2
+      },
+      {
+        "company": "India\u2019s first online school",
+        "posting_count": 2
+      },
+      {
+        "company": "Euromonitor",
+        "posting_count": 2
+      },
+      {
+        "company": "HyrHub",
+        "posting_count": 2
+      },
+      {
+        "company": "JPMorganChase",
+        "posting_count": 2
+      },
+      {
+        "company": "BlackRock",
+        "posting_count": 2
+      }
+    ],
+    "salary_disclosed_count": 7,
+    "salary_disclosure_rate": 0.0864,
+    "target_currency": "INR",
+    "salary_period": "annual",
+    "salary_min": 600000.0,
+    "salary_p25": 1100000.0,
+    "salary_median": 1450000.0,
+    "salary_p75": 1775000.0,
+    "salary_max": 13572881.0,
+    "top_skills": [
+      {
+        "skill": "SQL",
+        "posting_count": 15,
+        "share_pct": 18.5
+      },
+      {
+        "skill": "Business Intelligence",
+        "posting_count": 9,
+        "share_pct": 11.1
+      },
+      {
+        "skill": "Data Science",
+        "posting_count": 9,
+        "share_pct": 11.1
+      },
+      {
+        "skill": "Data Analysis",
+        "posting_count": 8,
+        "share_pct": 9.9
+      },
+      {
+        "skill": "AI",
+        "posting_count": 6,
+        "share_pct": 7.4
+      },
+      {
+        "skill": "Analytics",
+        "posting_count": 6,
+        "share_pct": 7.4
+      },
+      {
+        "skill": "Power BI",
+        "posting_count": 5,
+        "share_pct": 6.2
+      },
+      {
+        "skill": "Data Modeling",
+        "posting_count": 5,
+        "share_pct": 6.2
+      },
+      {
+        "skill": "Finance",
+        "posting_count": 5,
+        "share_pct": 6.2
+      },
+      {
+        "skill": "Data Analytics",
+        "posting_count": 5,
+        "share_pct": 6.2
+      },
+      {
+        "skill": "Data Governance",
+        "posting_count": 5,
+        "share_pct": 6.2
+      },
+      {
+        "skill": "Reporting",
+        "posting_count": 5,
+        "share_pct": 6.2
+      },
+      {
+        "skill": "Business Analysis",
+        "posting_count": 5,
+        "share_pct": 6.2
+      },
+      {
+        "skill": "Data Warehousing",
+        "posting_count": 4,
+        "share_pct": 4.9
+      },
+      {
+        "skill": "Data Management",
+        "posting_count": 4,
+        "share_pct": 4.9
+      }
+    ]
+  },
+  "run_notes": {
+    "questions_asked": [],
+    "answers_given": [],
+    "plan_approved_by_user": false,
+    "postings_fetched_raw": 177,
+    "postings_deduplicated": 150,
+    "postings_analysed": 81,
+    "batches_processed": 4,
+    "search_retries": 0,
+    "sources_used": [
+      "adzuna"
+    ],
+    "assumptions": [],
+    "warnings": []
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "role": "Backend Software Engineer",
+  "location": "Austin, TX",
+  "generated_at": "2026-12-12T14:27:23Z",
+  "summary": "The talent market for Senior Backend Software Engineers in Austin, TX features 17 relevant active postings, with a median age of 19 days. Pay transparency remains low at 23.5%, but disclosing positions show a median salary of $167,445 USD. Top in-demand skills include Cloud, AI, and Java.",
+  "insights": [
+    {
+      "dimension": "Demand & Volume",
+      "finding": "There are 17 relevant active postings for Senior Backend Software Engineers in the Austin, TX hybrid market.",
+      "confidence": "Medium",
+      "posting_count": 17,
+      "rationale": "A posting count of 17 falls into the medium confidence threshold range of 8 to 24 postings."
+    },
+    {
+      "dimension": "Compensation",
+      "finding": "Only 4 postings explicitly disclose salary data, reflecting a low transparency rate of 23.53%.",
+      "confidence": "Low",
+      "posting_count": 4,
+      "rationale": "A posting count of 4 falls below the 5-posting threshold required for medium or high confidence in compensation."
+    },
+    {
+      "dimension": "Skills",
+      "finding": "Cloud is the leading technical requirement, appearing in 4 relevant postings.",
+      "confidence": "Low",
+      "posting_count": 4,
+      "rationale": "Backed by 4 posting(s); threshold assigns Low confidence."
+    },
+    {
+      "dimension": "Market Dynamics",
+      "finding": "Top employers such as Grafana Labs, Charles Schwab, and Coinbase lead hiring volume with 2 postings each.",
+      "confidence": "Low",
+      "posting_count": 6,
+      "rationale": "Backed by 6 posting(s); threshold assigns Low confidence."
+    }
+  ],
+  "recommendations": {
+    "suggested_job_title": "Senior Backend Software Engineer",
+    "salary_band": "$160,542 - $168,125 USD (Median: $167,445 USD)",
+    "top_skills_to_lead": [
+      "Cloud",
+      "AI",
+      "Java",
+      "Databases",
+      "Observability"
+    ],
+    "sourcing_notes": "With a low pay disclosure rate of 23.5%, offering competitive disclosed compensation aligned with the $167k median will attract top tier talent. Emphasize hybrid flexibility and core tech stacks like Java and Cloud."
+  },
+  "hiring_outlook": {
+    "label": "Competitive",
+    "reason": "Moderate posting volume and multiple active enterprise employers create a tightly contested talent pool in Austin."
+  },
+  "metrics": {
+    "total_fetched_raw": 49,
+    "total_deduplicated": 18,
+    "total_relevant": 17,
+    "posted_last_7_days": 3,
+    "posted_last_30_days": 9,
+    "median_age_days": 19.0,
+    "recency_summary": "3/17 posted in the last 7 days; 9/17 in the last 30 days (median age: 19 days).",
+    "top_employers": [
+      {
+        "company": "Grafana Labs",
+        "posting_count": 2
+      },
+      {
+        "company": "Charles Schwab",
+        "posting_count": 2
+      },
+      {
+        "company": "Coinbase",
+        "posting_count": 2
+      },
+      {
+        "company": "TGI Sport Holdings Pty Limited",
+        "posting_count": 1
+      },
+      {
+        "company": "Halcyon",
+        "posting_count": 1
+      },
+      {
+        "company": "RealWork Jobs",
+        "posting_count": 1
+      },
+      {
+        "company": "RealWork Labs, Inc.",
+        "posting_count": 1
+      },
+      {
+        "company": "McAfee, Inc.",
+        "posting_count": 1
+      }
+    ],
+    "salary_disclosed_count": 4,
+    "salary_disclosure_rate": 0.2353,
+    "target_currency": "USD",
+    "salary_period": "annual",
+    "salary_min": 140000.0,
+    "salary_p25": 160542.0,
+    "salary_median": 167445.0,
+    "salary_p75": 168125.0,
+    "salary_max": 170000.0,
+    "top_skills": [
+      {
+        "skill": "Cloud",
+        "posting_count": 4,
+        "share_pct": 23.5
+      },
+      {
+        "skill": "AI",
+        "posting_count": 3,
+        "share_pct": 17.6
+      },
+      {
+        "skill": "Java",
+        "posting_count": 3,
+        "share_pct": 17.6
+      },
+      {
+        "skill": "Databases",
+        "posting_count": 2,
+        "share_pct": 11.8
+      },
+      {
+        "skill": "Observability",
+        "posting_count": 2,
+        "share_pct": 11.8
+      },
+      {
+        "skill": "Portfolio Accounting",
+        "posting_count": 2,
+        "share_pct": 11.8
+      },
+      {
+        "skill": "Microservices",
+        "posting_count": 2,
+        "share_pct": 11.8
+      },
+      {
+        "skill": "APIs",
+        "posting_count": 2,
+        "share_pct": 11.8
+      },
+      {
+        "skill": "Go",
+        "posting_count": 2,
+        "share_pct": 11.8
+      },
+      {
+        "skill": "Ruby on Rails",
+        "posting_count": 2,
+        "share_pct": 11.8
+      },
+      {
+        "skill": "Stablecoins",
+        "posting_count": 2,
+        "share_pct": 11.8
+      },
+      {
+        "skill": "Trading",
+        "posting_count": 2,
+        "share_pct": 11.8
+      },
+      {
+        "skill": "Equities",
+        "posting_count": 2,
+        "share_pct": 11.8
+      },
+      {
+        "skill": "Derivatives",
+        "posting_count": 2,
+        "share_pct": 11.8
+      },
+      {
+        "skill": "Crypto",
+        "posting_count": 2,
+        "share_pct": 11.8
+      }
+    ]
+  },
+  "run_notes": {
+    "questions_asked": [
+      "What specific engineering discipline or specialty are you hiring for (e.g., Software, Mechanical, Civil)?",
+      "Which city or metro area in Texas is the position located in?"
+    ],
+    "answers_given": [
+      "Backend Software Engineer (Senior level)",
+      "Austin, TX metro area, hybrid preferred, USD"
+    ],
+    "plan_approved_by_user": true,
+    "postings_fetched_raw": 49,
+    "postings_deduplicated": 18,
+    "postings_analysed": 17,
+    "batches_processed": 1,
+    "search_retries": 1,
+    "sources_used": [
+      "adzuna"
+    ],
+    "assumptions": [
+      "Applied remembered preferred currency 'USD' from long-term memory.",
+      "Applied remembered work mode preference 'hybrid' from long-term memory.",
+      "Assumed United States as the country based on Texas and Austin.",
+      "Retry 1: Widened date range to 90 days and expanded title variants to ['Senior Backend Engineer', 'Senior Software Engineer Backend', 'Senior Backend Developer', 'Backend Software Engineer', 'Backend Software Engineer Specialist'].",
+      "Excluded 13 Adzuna ML-predicted salary estimate(s) without employer-disclosed pay from disclosure rate and salary percentiles."
+    ],
+    "warnings": []
+  }
+}
