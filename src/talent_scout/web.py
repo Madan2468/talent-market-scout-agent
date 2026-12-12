@@ -119,10 +119,14 @@ def create_app(
 
     @app.get("/api/architecture.svg")
     def architecture_svg() -> Any:
-        svg_path = DOCS_DIR / "architecture.svg"
-        if not svg_path.exists():
-            raise HTTPException(status_code=404, detail="Architecture diagram not found.")
-        return FileResponse(svg_path, media_type="image/svg+xml")
+        for candidate in (
+            STATIC_DIR / "architecture.svg",
+            DOCS_DIR / "architecture.svg",
+            Path("/app/docs/architecture.svg"),
+        ):
+            if candidate.exists():
+                return FileResponse(candidate, media_type="image/svg+xml")
+        raise HTTPException(status_code=404, detail="Architecture diagram not found.")
 
     @app.get("/api/preferences/{user_id}")
     def get_preferences(user_id: str) -> dict[str, Any]:
