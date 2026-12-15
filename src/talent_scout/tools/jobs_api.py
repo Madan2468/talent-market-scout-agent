@@ -71,6 +71,15 @@ def _strip_html(raw: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def _safe_http_url(raw_url: Any) -> Optional[str]:
+    if not isinstance(raw_url, str):
+        return None
+    cleaned = raw_url.strip()
+    if cleaned.startswith(("https://", "http://")):
+        return cleaned
+    return None
+
+
 def _stable_id(source: str, raw_id: str, title: str, company: str) -> str:
     if raw_id:
         return f"{source}:{raw_id}"
@@ -186,7 +195,7 @@ def fetch_adzuna_postings(
                     salary_period_raw=sal_period,  # type: ignore[arg-type]
                     salary_is_predicted=is_predicted,
                     description=desc,
-                    url=item.get("redirect_url"),
+                    url=_safe_http_url(item.get("redirect_url")),
                 )
             )
             if len(collected) >= max_results:
@@ -262,7 +271,7 @@ def fetch_public_postings(
                     salary_currency_raw=s_cur,
                     salary_period_raw=s_per,  # type: ignore[arg-type]
                     description=desc,
-                    url=item.get("url"),
+                    url=_safe_http_url(item.get("url")),
                 )
             )
             if len(collected) >= max_results:
@@ -310,7 +319,7 @@ def fetch_public_postings(
                         salary_currency_raw=s_cur,
                         salary_period_raw=s_per,  # type: ignore[arg-type]
                         description=desc,
-                        url=item.get("url"),
+                        url=_safe_http_url(item.get("url")),
                     )
                 )
                 if len(collected) >= max_results:

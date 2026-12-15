@@ -47,6 +47,13 @@ class Settings(BaseSettings):
     llm_temperature: float = 0.1
     llm_max_retries: int = 3
 
+    # Security & abuse protection
+    session_secret: str = ""
+    demo_access_token: str = ""
+    max_scans_per_ip_per_hour: int = 12
+    max_concurrent_scans: int = 4
+    daily_scan_budget: int = 200
+
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:

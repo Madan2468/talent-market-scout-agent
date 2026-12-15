@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Talent Market Scout Agent — Canopy 3D Market Intelligence</title>
+  <title>Talent Market Scout Agent — Market Intelligence</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2300652C'/><path d='M9 16l4.5 4.5L23 11' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">
@@ -144,29 +144,29 @@
         <div class="flex flex-col">
           <div class="flex items-center gap-gutter-sm flex-wrap">
             <h1 class="font-headline text-headline-md text-on-surface">Talent Market Scout Agent</h1>
-            <span class="font-mono text-mono-sm text-primary bg-surface-container-low border border-outline-variant px-gutter-sm py-gutter-xs rounded-sm tabular-nums">LangGraph HITL</span>
+            <span class="font-mono text-mono-sm text-primary bg-surface-container-low border border-outline-variant px-gutter-sm py-gutter-xs rounded-sm tabular-nums">Guided Workflow</span>
             <span id="agentStatusPill" class="inline-flex items-center gap-1.5 font-mono text-mono-sm text-on-surface-variant bg-surface-container-low border border-outline-variant px-gutter-sm py-gutter-xs rounded-sm">
               <span id="agentStatusDot" class="w-2 h-2 rounded-full bg-primary inline-block"></span>
               <span id="agentStatusText">Ready</span>
             </span>
           </div>
-          <p class="font-body text-body-sm text-on-surface-variant">3D labor supply-demand topology, compensation IQR &amp; LangChain market brief</p>
+          <p class="font-body text-body-sm text-on-surface-variant">Labor supply-demand topology, compensation benchmarks &amp; market brief</p>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-gutter-sm">
-        <span id="memoryPill" class="font-mono text-mono-sm text-secondary bg-surface-container-low border border-outline-variant px-gutter-sm py-gutter-xs rounded-sm tabular-nums">Store: loading...</span>
+        <span id="memoryPill" class="font-mono text-mono-sm text-secondary bg-surface-container-low border border-outline-variant px-gutter-sm py-gutter-xs rounded-sm tabular-nums">Saved defaults: none</span>
 
         <button id="btn-view-graph" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-button bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
           <span class="material-symbols-outlined text-title-sm text-primary" aria-hidden="true">account_tree</span>
-          <span>View graph</span>
+          <span>View workflow</span>
         </button>
 
         <button id="btn-reset-camera" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-button bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
           <span>Reset camera</span>
         </button>
 
-        <button id="btn-market-scan" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-button bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+        <button id="btn-market-scan" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-button bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-state-change ease-state-change">
           <span class="material-symbols-outlined text-title-sm" aria-hidden="true">radar</span>
           <span>Run market scan</span>
         </button>
@@ -223,8 +223,8 @@
     <!-- Main 3-Column Analytical Workspace -->
     <main class="flex-1 px-page-margin py-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
 
-      <!-- Left Rail: Request Form + Live LangGraph Pipeline Stepper -->
-      <aside aria-label="Hiring request and graph pipeline" class="lg:col-span-3 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Left Rail: Request Form + Workflow Progress Stepper -->
+      <aside aria-label="Hiring request and workflow progress" class="lg:col-span-3 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
 
         <!-- Demo Presets -->
         <div class="flex flex-col gap-gutter-sm">
@@ -234,7 +234,7 @@
               Data Analyst · Bangalore
             </button>
             <button id="presetAmbiguous" type="button" class="inline-flex items-center gap-1 px-gutter-md py-gutter-xs rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-label text-body-sm hover:border-primary hover:bg-surface-variant transition-colors duration-state-change">
-              Engineer · Texas (HITL)
+              Engineer · Texas (Interactive)
             </button>
           </div>
         </div>
@@ -243,22 +243,22 @@
         <form id="scoutForm" class="flex flex-col gap-gutter-md">
           <label class="flex flex-col gap-gutter-xs w-full">
             <span class="font-label text-label-lg text-on-surface">Role *</span>
-            <input id="role" name="role" required placeholder="e.g. Data Analyst or Engineer" class="w-full rounded-button bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary" />
+            <input id="role" name="role" required minlength="2" maxlength="100" placeholder="e.g. Data Analyst or Engineer" class="w-full rounded-button bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary" />
           </label>
 
           <label class="flex flex-col gap-gutter-xs w-full">
             <span class="font-label text-label-lg text-on-surface">Location *</span>
-            <input id="location" name="location" required placeholder="e.g. Bangalore or Texas" class="w-full rounded-button bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary" />
+            <input id="location" name="location" required minlength="2" maxlength="100" placeholder="e.g. Bangalore or Texas" class="w-full rounded-button bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary" />
           </label>
 
           <div class="grid grid-cols-2 gap-gutter-sm">
             <label class="flex flex-col gap-gutter-xs w-full">
               <span class="font-label text-label-lg text-on-surface">Seniority</span>
-              <input id="seniority" name="seniority" placeholder="Senior, Mid" class="w-full rounded-button bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary" />
+              <input id="seniority" name="seniority" maxlength="40" placeholder="Optional (e.g. Mid)" class="w-full rounded-button bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary" />
             </label>
             <label class="flex flex-col gap-gutter-xs w-full">
               <span class="font-label text-label-lg text-on-surface">Currency</span>
-              <input id="currency" name="currency" placeholder="USD, INR" class="w-full rounded-button bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary" />
+              <input id="currency" name="currency" maxlength="3" placeholder="Auto (e.g. INR)" class="w-full rounded-button bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary" />
             </label>
           </div>
 
@@ -274,67 +274,62 @@
           </div>
 
           <label class="flex flex-col gap-gutter-xs w-full">
-            <span class="font-label text-label-lg text-on-surface">User Profile ID (Store)</span>
-            <input id="user_id" name="user_id" value="default" class="w-full rounded-button bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" />
-          </label>
-
-          <label class="flex flex-col gap-gutter-xs w-full">
             <span class="font-label text-label-lg text-on-surface">Extra context</span>
-            <input id="notes" name="notes" placeholder="Optional domain or priority" class="w-full rounded-button bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary" />
+            <input id="notes" name="notes" maxlength="500" placeholder="Optional domain or hiring priority" class="w-full rounded-button bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary" />
           </label>
 
           <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
             <input type="checkbox" id="auto_approve_plan" class="rounded border-outline-variant text-primary focus:ring-primary" />
-            <span class="font-body text-body-sm text-on-surface-variant">Skip second pause (auto-approve plan)</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Auto-approve search plan</span>
           </label>
 
-          <button id="startBtn" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-button bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+          <button id="startBtn" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-button bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-state-change">
             <span class="material-symbols-outlined text-title-sm" aria-hidden="true">play_arrow</span>
             <span>Scout Talent Market</span>
           </button>
         </form>
 
-        <!-- Vertical LangGraph Execution Stepper -->
+        <!-- Vertical Workflow Stepper -->
         <div class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
           <div class="flex items-center justify-between">
-            <span class="font-label text-label-sm text-on-surface-variant uppercase">LangGraph pipeline</span>
-            <span class="font-mono text-mono-sm text-on-surface-variant">7 stages</span>
+            <span class="font-label text-label-sm text-on-surface-variant uppercase">Workflow stages</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant">7 steps</span>
           </div>
           <div id="pipelineTrack" class="flex flex-col gap-1.5">
             <div class="p-step flex items-center justify-between px-gutter-sm py-1.5 rounded-md border border-outline-variant bg-surface-container-low" data-step="intake">
-              <span class="font-label text-body-sm text-on-surface">01 · Intake &amp; Store</span>
+              <span class="font-label text-body-sm text-on-surface">01 · Intake &amp; defaults</span>
               <span class="p-dot font-mono text-mono-sm text-on-surface-variant">•</span>
             </div>
             <div class="p-step flex items-center justify-between px-gutter-sm py-1.5 rounded-md border border-outline-variant bg-surface-container-low" data-step="clarity">
-              <span class="font-label text-body-sm text-on-surface">02 · Assess clarity</span>
+              <span class="font-label text-body-sm text-on-surface">02 · Scope check</span>
               <span class="p-dot font-mono text-mono-sm text-on-surface-variant">•</span>
             </div>
             <div class="p-step flex items-center justify-between px-gutter-sm py-1.5 rounded-md border border-outline-variant bg-surface-container-low" data-step="clarify">
-              <span class="font-label text-body-sm text-on-surface">03 · HITL #1 clarify</span>
+              <span class="font-label text-body-sm text-on-surface">03 · Clarification</span>
               <span class="p-dot font-mono text-mono-sm text-on-surface-variant">•</span>
             </div>
             <div class="p-step flex items-center justify-between px-gutter-sm py-1.5 rounded-md border border-outline-variant bg-surface-container-low" data-step="plan">
-              <span class="font-label text-body-sm text-on-surface">04 · Plan / HITL #2</span>
+              <span class="font-label text-body-sm text-on-surface">04 · Search plan review</span>
               <span class="p-dot font-mono text-mono-sm text-on-surface-variant">•</span>
             </div>
             <div class="p-step flex items-center justify-between px-gutter-sm py-1.5 rounded-md border border-outline-variant bg-surface-container-low" data-step="fetch">
-              <span class="font-label text-body-sm text-on-surface">05 · @tool fetch &amp; retry</span>
+              <span class="font-label text-body-sm text-on-surface">05 · Live job fetch</span>
               <span class="p-dot font-mono text-mono-sm text-on-surface-variant">•</span>
             </div>
             <div class="p-step flex items-center justify-between px-gutter-sm py-1.5 rounded-md border border-outline-variant bg-surface-container-low" data-step="batch">
-              <span class="font-label text-body-sm text-on-surface">06 · Send() parallel batch</span>
+              <span class="font-label text-body-sm text-on-surface">06 · Batch skill analysis</span>
               <span class="p-dot font-mono text-mono-sm text-on-surface-variant">•</span>
             </div>
             <div class="p-step flex items-center justify-between px-gutter-sm py-1.5 rounded-md border border-outline-variant bg-surface-container-low" data-step="brief">
-              <span class="font-label text-body-sm text-on-surface">07 · Brief (JSON + MD)</span>
+              <span class="font-label text-body-sm text-on-surface">07 · Market brief</span>
               <span class="p-dot font-mono text-mono-sm text-on-surface-variant">•</span>
             </div>
           </div>
         </div>
       </aside>
 
-      <!-- Center Interactive 3D Market Graph Stage + Live HITL Interrupt Cards -->
-      <section aria-label="Interactive 3D job market graphs and HITL checkpoints" class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-md flex flex-col overflow-hidden min-h-[580px] relative">
+      <!-- Center Interactive 3D Market Graph Stage + Interactive Pause Cards -->
+      <section aria-label="Interactive 3D job market graphs and workflow prompts" class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-md flex flex-col overflow-hidden min-h-[580px] relative">
 
         <!-- Graph Mode HUD -->
         <div class="p-gutter-md border-b border-outline-variant bg-surface-container-lowest flex flex-wrap items-center justify-between gap-gutter-sm z-10">
@@ -367,35 +362,32 @@
         <!-- Inline Loading Banner -->
         <div id="statusBar" hidden class="mx-gutter-md mt-gutter-md px-gutter-md py-gutter-sm rounded-md bg-surface-container-low border border-primary flex items-center gap-gutter-sm anim-enter">
           <span class="material-symbols-outlined text-title-sm text-primary spin-slow" aria-hidden="true">progress_activity</span>
-          <span id="statusText" class="font-label text-label-lg text-primary">Running LangGraph agent...</span>
+          <span id="statusText" class="font-label text-label-lg text-primary">Running market scan...</span>
         </div>
 
-        <!-- HITL Pause #1: Clarification Card -->
+        <!-- Pause #1: Clarification Card -->
         <section id="clarifyCard" hidden class="m-gutter-md p-gutter-lg rounded-md bg-surface-container-low border-2 border-warning flex flex-col gap-gutter-md anim-enter">
-          <div class="flex items-start justify-between gap-gutter-sm">
-            <div>
-              <span class="font-mono text-mono-sm text-warning bg-surface-container-lowest border border-warning px-gutter-sm py-0.5 rounded-sm">HITL Pause #1 · interrupt()</span>
-              <h2 class="font-headline text-headline-md text-on-surface mt-1">Clarification needed</h2>
-              <p id="clarifyReason" class="font-body text-body-sm text-on-surface-variant mt-0.5"></p>
-            </div>
+          <div>
+            <span class="font-mono text-mono-sm text-warning bg-surface-container-lowest border border-warning px-gutter-sm py-0.5 rounded-sm">Input Needed</span>
+            <h2 class="font-headline text-headline-md text-on-surface mt-1">Clarify your request</h2>
+            <p id="clarifyReason" class="font-body text-body-sm text-on-surface-variant mt-0.5"></p>
           </div>
           <form id="clarifyForm" class="flex flex-col gap-gutter-md">
             <div id="clarifyQuestions" class="flex flex-col gap-gutter-sm"></div>
-            <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
-              <span class="font-mono text-mono-sm text-on-surface-variant">Command(resume=...)</span>
-              <button id="clarifySubmitBtn" type="submit" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-button bg-warning text-on-warning font-label text-label-lg hover:opacity-90 transition-opacity">
-                <span>Resume with answers</span>
+            <div class="flex items-center justify-end gap-gutter-sm">
+              <button id="clarifySubmitBtn" type="submit" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-button bg-warning text-on-warning font-label text-label-lg hover:opacity-90 disabled:opacity-50 transition-opacity">
+                <span>Continue scan</span>
               </button>
             </div>
           </form>
         </section>
 
-        <!-- HITL Pause #2: Plan Approval Card -->
+        <!-- Pause #2: Plan Approval Card -->
         <section id="planCard" hidden class="m-gutter-md p-gutter-lg rounded-md bg-surface-container-low border-2 border-warning flex flex-col gap-gutter-md anim-enter">
           <div>
-            <span class="font-mono text-mono-sm text-warning bg-surface-container-lowest border border-warning px-gutter-sm py-0.5 rounded-sm">HITL Pause #2 · interrupt()</span>
+            <span class="font-mono text-mono-sm text-warning bg-surface-container-lowest border border-warning px-gutter-sm py-0.5 rounded-sm">Step 2 · Review Plan</span>
             <h2 class="font-headline text-headline-md text-on-surface mt-1">Approve or edit search plan</h2>
-            <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Review title variants, location, and date range before calling live job APIs.</p>
+            <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Review title variants, location, and date range before fetching postings.</p>
           </div>
           <form id="planForm" class="flex flex-col gap-gutter-sm">
             <label class="flex flex-col gap-gutter-xs">
@@ -405,7 +397,7 @@
             <div class="grid grid-cols-2 gap-gutter-sm">
               <label class="flex flex-col gap-gutter-xs">
                 <span class="font-label text-label-lg text-on-surface">Location</span>
-                <input id="plan_location" required class="w-full rounded-button bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface" />
+                <input id="plan_location" required maxlength="100" class="w-full rounded-button bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface" />
               </label>
               <label class="flex flex-col gap-gutter-xs">
                 <span class="font-label text-label-lg text-on-surface">Country (ISO-2)</span>
@@ -422,9 +414,8 @@
                 <input id="plan_target" type="number" min="10" max="300" required class="w-full rounded-button bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface" />
               </label>
             </div>
-            <div class="flex items-center justify-between gap-gutter-sm flex-wrap pt-1">
-              <span class="font-mono text-mono-sm text-on-surface-variant">Command(resume=...)</span>
-              <button id="planApproveBtn" type="submit" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-button bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors">
+            <div class="flex items-center justify-end gap-gutter-sm pt-1">
+              <button id="planApproveBtn" type="submit" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-button bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container disabled:opacity-50 transition-colors">
                 <span>Approve &amp; fetch postings</span>
               </button>
             </div>
@@ -513,7 +504,7 @@
             <article class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
               <header class="flex items-center gap-gutter-xs">
                 <span class="material-symbols-outlined text-title-sm text-primary" aria-hidden="true">smart_toy</span>
-                <h3 class="font-title text-title-sm text-on-surface">Agent market brief</h3>
+                <h3 class="font-title text-title-sm text-on-surface">Market summary</h3>
               </header>
               <p id="brief-summary" class="font-body text-body-md text-on-surface-variant">
                 Submit a hiring request on the left to inspect live job demand, normalized annual compensation bands, canonicalized skills, and confidence-tagged insights.
@@ -541,10 +532,10 @@
           </div>
 
           <!-- Raw Markdown View -->
-          <pre id="tab-markdown" hidden class="bg-inverse-surface text-inverse-on-surface rounded-md p-gutter-md font-mono text-mono-sm overflow-x-auto max-h-[540px] whitespace-pre-wrap"></pre>
+          <pre id="tab-markdown" hidden class="bg-inverse-surface text-inverse-on-surface rounded-md p-gutter-md font-mono text-mono-sm overflow-x-auto max-h-[540px] whitespace-pre-wrap">Run a market scan to view the generated Markdown brief.</pre>
 
           <!-- Raw JSON View -->
-          <pre id="tab-json" hidden class="bg-inverse-surface text-inverse-on-surface rounded-md p-gutter-md font-mono text-mono-sm overflow-x-auto max-h-[540px] whitespace-pre-wrap"></pre>
+          <pre id="tab-json" hidden class="bg-inverse-surface text-inverse-on-surface rounded-md p-gutter-md font-mono text-mono-sm overflow-x-auto max-h-[540px] whitespace-pre-wrap">Run a market scan to inspect the structured JSON brief.</pre>
 
         </div>
       </aside>
@@ -557,8 +548,8 @@
     <div class="bg-surface-container-lowest border border-outline-variant rounded-lg max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden">
       <div class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between gap-gutter-sm">
         <div>
-          <h2 class="font-headline text-headline-md text-on-surface">LangGraph StateGraph Architecture</h2>
-          <p class="font-body text-body-sm text-on-surface-variant">Explicit typed state, HITL interrupts, retry cap, and Send() parallel batches</p>
+          <h2 class="font-headline text-headline-md text-on-surface">Agent Workflow Architecture</h2>
+          <p class="font-body text-body-sm text-on-surface-variant">Clarity routing, interactive review checkpoints, search broadening, and parallel batch analysis</p>
         </div>
         <button id="closeGraphBtn" type="button" class="px-gutter-md py-gutter-xs rounded-button border border-outline-variant font-label text-label-lg hover:bg-surface-container-low">Close</button>
       </div>
@@ -578,9 +569,25 @@
       let activeMetric = 'skills';
       let selectedBarIndex = 0;
       let hoveredBarIndex = -1;
-
-      // Preview data shown cleanly before first live run
       let liveBrief = null;
+
+      function escapeHtml(val) {
+        return String(val ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function fmtCompact(val) {
+        if (val === null || val === undefined) return 'N/A';
+        const n = Number(val);
+        if (Math.abs(n) >= 1000000) return `${(n / 1000000).toFixed(1).replace(/\.0$/, '')}M`;
+        if (Math.abs(n) >= 1000) return `${Math.round(n / 1000)}k`;
+        return `${Math.round(n)}`;
+      }
+
       const PREVIEW_BARS = {
         skills: [
           { label: 'SQL', full: 'SQL', val: 82, meta: 'Preview signal', category: 'core' },
@@ -676,6 +683,38 @@
         });
       }
 
+      function resetWorkspaceForNewScan() {
+        liveBrief = null;
+        latestPayload = null;
+        animHeights = {};
+        el('clarifyCard').hidden = true;
+        el('planCard').hidden = true;
+        el('kpi-openings').textContent = '--';
+        el('kpi-openings-badge').textContent = 'Scanning';
+        el('kpi-openings-sub').textContent = 'Fetching live job postings...';
+        el('kpi-salary').textContent = '--';
+        el('kpi-salary-badge').textContent = 'Annual';
+        el('kpi-salary-sub').textContent = 'Calculating compensation IQR...';
+        el('kpi-disclosure').textContent = '--';
+        el('kpi-disclosure-badge').textContent = 'Pending';
+        el('kpi-disclosure-sub').textContent = 'Excludes ML-predicted estimates';
+        el('kpi-outlook').textContent = 'Scanning';
+        el('kpi-outlook-badge').textContent = 'Active';
+        el('kpi-outlook-sub').textContent = 'Running market analysis...';
+        el('briefTitle').textContent = 'Scanning market...';
+        el('briefMeta').textContent = 'New scan in progress';
+        el('briefOutlookBadge').textContent = 'Running';
+        el('brief-summary').textContent = 'Evaluating hiring request and collecting real job postings...';
+        el('brief-insights').innerHTML = '<p class="font-body text-body-sm text-on-surface-variant">Insights will appear once analysis completes.</p>';
+        el('brief-recs-wrap').hidden = true;
+        el('brief-skills').innerHTML = '';
+        el('brief-notes-wrap').hidden = true;
+        el('tab-markdown').textContent = 'Run a market scan to view the generated Markdown brief.';
+        el('tab-json').textContent = 'Run a market scan to inspect the structured JSON brief.';
+        el('graph-source-note').textContent = 'Preview topology';
+        renderSecondarySvg(null);
+      }
+
       // Work mode chips
       function setWorkMode(val) {
         el('work_mode').value = val;
@@ -698,21 +737,19 @@
         if (e.target === el('graphModal')) el('graphModal').hidden = true;
       });
 
-      // Preferences from LangGraph Store
+      // Session-scoped Preferences
       async function refreshPreferences() {
-        const uid = el('user_id').value.trim() || 'default';
         try {
-          const res = await fetch(`/api/preferences/${encodeURIComponent(uid)}`);
+          const res = await fetch('/api/preferences');
           const data = await res.json();
           const entries = Object.entries(data.preferences || {});
           el('memoryPill').textContent = entries.length
-            ? `Store (${uid}): ${entries.map(([k, v]) => `${k}=${v}`).join(', ')}`
-            : `Store (${uid}): empty`;
+            ? `Saved defaults: ${entries.map(([k, v]) => `${k}=${v}`).join(', ')}`
+            : 'Saved defaults: none';
         } catch {
-          el('memoryPill').textContent = 'Store: ready';
+          el('memoryPill').textContent = 'Saved defaults: ready';
         }
       }
-      el('user_id').addEventListener('change', refreshPreferences);
       refreshPreferences();
 
       // Presets
@@ -732,11 +769,12 @@
         setWorkMode('');
         el('currency').value = '';
         el('auto_approve_plan').checked = false;
-        showToast('Loaded preset: Engineer, Texas (HITL)');
+        showToast('Loaded preset: Engineer, Texas');
       });
 
       // Header Run button triggers the form
       el('btn-market-scan').addEventListener('click', () => {
+        if (el('btn-market-scan').disabled) return;
         if (!el('role').value.trim() || !el('location').value.trim()) {
           el('presetClear').click();
         }
@@ -750,10 +788,11 @@
       }
       function clearError() { el('errorBox').hidden = true; }
 
-      function setLoading(isLoading, text = 'Running LangGraph agent...') {
+      function setLoading(isLoading, text = 'Running market scan...') {
         el('statusText').textContent = text;
         el('statusBar').hidden = !isLoading;
         el('startBtn').disabled = isLoading;
+        el('btn-market-scan').disabled = isLoading;
         el('clarifySubmitBtn').disabled = isLoading;
         el('planApproveBtn').disabled = isLoading;
         if (isLoading) setHeaderStatus('running', 'Running...');
@@ -766,30 +805,32 @@
           const titles = {
             skills: ['Top requested skills topology (3D)', 'Postings (Preview)'],
             employers: ['Top hiring employers (3D)', 'Openings (Preview)'],
-            salary: ['Annualized salary percentiles (3D)', 'USD k (Preview)']
+            salary: ['Annualized salary percentiles (3D)', 'USD (Preview)']
           };
           return {
             title: titles[activeMetric][0],
             unit: titles[activeMetric][1],
             bars,
+            maxCap: null,
             formatVal: (b) => activeMetric === 'salary' ? `$${Math.round(b.val)}k` : `${b.val}`
           };
         }
 
         const m = liveBrief.metrics;
         if (activeMetric === 'employers') {
-          const emps = (m.top_employers || []).slice(0, 7);
+          const emps = (m.top_employers || []).slice(0, 6);
           const bars = emps.length ? emps.map((e, i) => ({
-            label: e.company.length > 12 ? e.company.slice(0, 11) + '…' : e.company,
+            label: e.company,
             full: e.company,
             val: e.posting_count,
             meta: `${e.posting_count} active postings`,
-            category: i < 2 ? 'core' : (i < 5 ? 'cloud' : 'shortage')
+            category: i < 2 ? 'core' : (i < 4 ? 'cloud' : 'shortage')
           })) : [{ label: 'None', full: 'No employers identified', val: 1, meta: '0 identified', category: 'shortage' }];
           return {
             title: `Top hiring employers · ${liveBrief.location} (3D)`,
             unit: 'Open postings',
             bars,
+            maxCap: null,
             formatVal: (b) => `${b.val}`
           };
         }
@@ -801,10 +842,11 @@
               title: `Annualized salary percentiles (${cur})`,
               unit: cur,
               bars: [{ label: 'Undisclosed', full: 'No salary disclosures', val: 1, meta: '0 disclosed postings', category: 'shortage' }],
+              maxCap: null,
               formatVal: () => 'N/A'
             };
           }
-          const fmt = (v) => v >= 100000 ? `${(v / 1000).toFixed(0)}k` : `${Math.round(v / 1000)}k`;
+          const outlierCap = m.salary_p75 ? Math.max(m.salary_p75 * 2.2, m.salary_median * 2.5) : null;
           const bars = [
             { label: 'Min', full: 'Minimum Disclosed', val: m.salary_min, meta: `${cur} ${Math.round(m.salary_min).toLocaleString()}`, category: 'cloud' },
             { label: 'P25', full: '25th Percentile', val: m.salary_p25, meta: `${cur} ${Math.round(m.salary_p25).toLocaleString()}`, category: 'cloud' },
@@ -816,13 +858,14 @@
             title: `Annualized compensation band (${cur}, 3D)`,
             unit: `${cur} / yr`,
             bars,
-            formatVal: (b) => fmt(b.val)
+            maxCap: outlierCap,
+            formatVal: (b) => fmtCompact(b.val)
           };
         }
 
-        const skills = (m.top_skills || []).slice(0, 7);
-        const bars = skills.length ? skills.map((s, i) => ({
-          label: s.skill.length > 11 ? s.skill.slice(0, 10) + '…' : s.skill,
+        const skills = (m.top_skills || []).slice(0, 6);
+        const bars = skills.length ? skills.map((s) => ({
+          label: s.skill,
           full: s.skill,
           val: s.posting_count,
           meta: `${s.posting_count} postings (${s.share_pct}%)`,
@@ -832,6 +875,7 @@
           title: `Top requested skills · ${liveBrief.role} (3D)`,
           unit: 'Postings',
           bars,
+          maxCap: null,
           formatVal: (b) => `${b.val}`
         };
       }
@@ -845,6 +889,15 @@
       }
       window.addEventListener('resize', resizeCanvas);
       resizeCanvas();
+
+      function fitLabel(text, maxWidthPx) {
+        if (ctx.measureText(text).width <= maxWidthPx) return text;
+        let out = text;
+        while (out.length > 3 && ctx.measureText(out + '…').width > maxWidthPx) {
+          out = out.slice(0, -1);
+        }
+        return out + '…';
+      }
 
       function drawScene() {
         const rect = canvas.parentElement.getBoundingClientRect();
@@ -861,11 +914,12 @@
         el('graph-unit').textContent = cfg.unit;
 
         const bars = cfg.bars;
-        const maxVal = Math.max(1, ...bars.map(b => b.val)) * 1.12;
-        const padLeft = 52;
-        const padRight = 24;
-        const padTop = 26;
-        const padBottom = 40;
+        const visualVals = bars.map(b => cfg.maxCap ? Math.min(b.val, cfg.maxCap) : b.val);
+        const maxVal = Math.max(1, ...visualVals) * 1.14;
+        const padLeft = 58;
+        const padRight = 32;
+        const padTop = 28;
+        const padBottom = 42;
         const plotW = Math.max(120, w - padLeft - padRight);
         const plotH = Math.max(100, h - padTop - padBottom);
         const baseY = padTop + plotH;
@@ -896,10 +950,8 @@
           ctx.lineTo(padLeft + plotW + dx, y + dy);
           ctx.stroke();
 
-          const rawTick = r * maxVal;
-          const lbl = rawTick >= 1000 ? `${Math.round(rawTick / 1000)}k` : `${Math.round(rawTick)}`;
           ctx.fillStyle = COLORS.axisText;
-          ctx.fillText(lbl, padLeft - 8, y);
+          ctx.fillText(fmtCompact(r * maxVal), padLeft - 8, y);
         });
 
         ctx.strokeStyle = COLORS.gridMajor;
@@ -911,11 +963,12 @@
 
         barHitBoxes = [];
         const slotW = plotW / Math.max(1, bars.length);
-        const barW = Math.min(36, Math.max(16, slotW * 0.48));
+        const barW = Math.min(36, Math.max(16, slotW * 0.46));
 
         bars.forEach((b, idx) => {
           const key = `${activeMetric}_${idx}_${b.label}`;
-          const norm = Math.max(0.06, Math.min(1, b.val / maxVal));
+          const vVal = cfg.maxCap ? Math.min(b.val, cfg.maxCap) : b.val;
+          const norm = Math.max(0.06, Math.min(1, vVal / maxVal));
           const targetH = norm * (plotH - 12);
           animHeights[key] = (animHeights[key] || 0) + (targetH - (animHeights[key] || 0)) * 0.16;
           const bh = animHeights[key];
@@ -972,7 +1025,8 @@
           ctx.fillStyle = isSelected ? palette.front : COLORS.axisText;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'top';
-          ctx.fillText(b.label, bx + barW / 2, baseY + 10);
+          const fitted = fitLabel(b.label, Math.max(36, slotW - 6));
+          ctx.fillText(fitted, bx + barW / 2, baseY + 10);
 
           barHitBoxes.push({
             idx,
@@ -989,7 +1043,7 @@
 
       function renderSecondarySvg(brief) {
         const svg = el('trend-svg');
-        let pts, labels, title, delta, unitFmt;
+        let pts, labels, title, delta;
         if (!brief || brief.metrics.salary_median === null) {
           const total = brief ? brief.metrics.total_relevant : 71;
           const d30 = brief ? brief.metrics.posted_last_30_days : 62;
@@ -998,7 +1052,6 @@
           labels = ['Last 7d', 'Last 30d', 'Total relevant'];
           title = brief ? `Posting recency & volume · ${brief.role}` : 'Posting recency & volume (Preview)';
           delta = brief ? `${brief.metrics.total_relevant} analysed` : 'Preview';
-          unitFmt = (v) => `${Math.round(v)}`;
         } else {
           const m = brief.metrics;
           const cur = m.target_currency;
@@ -1006,12 +1059,11 @@
           labels = ['Min', 'P25', 'Median', 'P75', 'Max'];
           title = `Salary distribution (${cur}) · ${brief.role}`;
           delta = `${m.salary_disclosed_count}/${m.total_relevant} disclosed`;
-          unitFmt = (v) => v >= 1000 ? `${Math.round(v / 1000)}k` : `${Math.round(v)}`;
         }
 
-        const minV = Math.min(...pts) * 0.85;
-        const maxV = Math.max(...pts, minV + 1) * 1.05;
-        const padL = 42, padR = 18, padT = 16, padB = 22;
+        const minV = Math.min(...pts) * 0.82;
+        const maxV = Math.max(...pts, minV + 1) * 1.12;
+        const padL = 46, padR = 22, padT = 20, padB = 22;
         const W = 460 - padL - padR;
         const H = 120 - padT - padB;
         const strokeColor = '#00652C';
@@ -1019,6 +1071,7 @@
         const coords = pts.map((v, i) => ({
           x: padL + (i / Math.max(1, pts.length - 1)) * W,
           y: padT + H - ((v - minV) / Math.max(1, maxV - minV)) * H,
+          val: v,
           lbl: labels[i]
         }));
 
@@ -1030,7 +1083,7 @@
           const v = minV + r * (maxV - minV);
           return `
             <line x1="${padL}" y1="${y}" x2="${padL + W}" y2="${y}" stroke="#E4EAE1" stroke-width="1" />
-            <text x="${padL - 6}" y="${y}" text-anchor="end" dominant-baseline="middle" fill="#3F493F" font-size="10" font-family="Geist Mono, monospace">${unitFmt(v)}</text>
+            <text x="${padL - 6}" y="${y}" text-anchor="end" dominant-baseline="middle" fill="#3F493F" font-size="10" font-family="Geist Mono, monospace">${fmtCompact(v)}</text>
           `;
         }).join('');
 
@@ -1038,8 +1091,9 @@
           <text x="${p.x.toFixed(1)}" y="${padT + H + 14}" text-anchor="middle" fill="#3F493F" font-size="10" font-family="Geist Mono, monospace">${p.lbl}</text>
         `).join('');
 
-        const dots = coords.map((p, i) => `
+        const dotsAndValues = coords.map((p, i) => `
           <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${i === Math.floor(coords.length / 2) ? 4.5 : 3.5}" fill="#FFFFFF" stroke="${strokeColor}" stroke-width="2" />
+          <text x="${p.x.toFixed(1)}" y="${(p.y - 8).toFixed(1)}" text-anchor="middle" fill="#181D17" font-size="9.5" font-weight="600" font-family="Geist Mono, monospace">${fmtCompact(p.val)}</text>
         `).join('');
 
         svg.innerHTML = `
@@ -1052,7 +1106,7 @@
           ${gridLines}
           <path d="${areaPath}" fill="url(#trendGrad)" />
           <path d="${linePath}" fill="none" stroke="${strokeColor}" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
-          ${dots}
+          ${dotsAndValues}
           ${xLabels}
         `;
         el('trend-title').textContent = title;
@@ -1146,7 +1200,7 @@
         if (data.status === 'interrupted') {
           const intr = data.interrupt || {};
           if (intr.type === 'clarification') {
-            setHeaderStatus('paused', 'Paused: Clarification');
+            setHeaderStatus('paused', 'Clarification Needed');
             setPipelineStates({ intake: 'done', clarity: 'done', clarify: 'paused' });
             el('clarifyReason').textContent = intr.reasoning || 'Please clarify these details:';
             const container = el('clarifyQuestions');
@@ -1154,12 +1208,22 @@
             (intr.questions || []).forEach((q, idx) => {
               const wrap = document.createElement('label');
               wrap.className = 'flex flex-col gap-gutter-xs';
-              wrap.innerHTML = `<span class="font-label text-label-lg text-on-surface">${idx + 1}. ${q}</span><input id="q_${idx}" required placeholder="Enter your answer..." class="w-full rounded-button bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" />`;
+              const span = document.createElement('span');
+              span.className = 'font-label text-label-lg text-on-surface';
+              span.textContent = `${idx + 1}. ${q}`;
+              const inp = document.createElement('input');
+              inp.id = `q_${idx}`;
+              inp.required = true;
+              inp.maxLength = 300;
+              inp.placeholder = 'Enter your answer...';
+              inp.className = 'w-full rounded-button bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary';
+              wrap.appendChild(span);
+              wrap.appendChild(inp);
               container.appendChild(wrap);
             });
             el('clarifyCard').hidden = false;
           } else if (intr.type === 'plan_approval') {
-            setHeaderStatus('paused', 'Paused: Plan Approval');
+            setHeaderStatus('paused', 'Review Search Plan');
             setPipelineStates({ intake: 'done', clarity: 'done', clarify: 'done', plan: 'paused' });
             const plan = intr.search_plan || {};
             el('plan_titles').value = (plan.title_variants || []).join('\n');
@@ -1201,11 +1265,14 @@
         const m = brief.metrics;
         const rn = brief.run_notes || {};
         const cur = m.target_currency || 'USD';
+        const filteredOut = Math.max(0, (m.total_deduplicated || 0) - (m.total_relevant || 0));
 
         // Top 4 KPI Cards
         el('kpi-openings').textContent = `${m.total_relevant}`;
         el('kpi-openings-badge').textContent = `${rn.batches_processed} batch(es)`;
-        el('kpi-openings-sub').textContent = `${m.total_deduplicated} deduped / ${m.total_fetched_raw} raw`;
+        el('kpi-openings-sub').textContent = filteredOut > 0
+          ? `${m.total_relevant} relevant · ${filteredOut} filtered · ${m.total_deduplicated} unique`
+          : `${m.total_deduplicated} unique from ${m.total_fetched_raw} raw`;
 
         el('kpi-salary').textContent = m.salary_median !== null ? `${cur} ${Math.round(m.salary_median).toLocaleString()}` : 'Undisclosed';
         el('kpi-salary-badge').textContent = `${cur} annual`;
@@ -1219,9 +1286,9 @@
         el('kpi-outlook-badge').textContent = `${rn.search_retries} retries`;
         el('kpi-outlook-sub').textContent = brief.hiring_outlook.reason;
 
-        // Brief Inspector
+        // Brief Inspector (all interpolated values strictly HTML-escaped)
         el('briefTitle').textContent = `${brief.role} — ${brief.location}`;
-        el('briefMeta').textContent = `${brief.generated_at} · ${currentThreadId.slice(0, 8)}`;
+        el('briefMeta').textContent = `Generated ${brief.generated_at}`;
         el('briefOutlookBadge').textContent = brief.hiring_outlook.label;
         el('brief-summary').textContent = brief.summary;
         el('graph-source-note').textContent = `Sources: ${(rn.sources_used || []).join(', ') || 'none'}`;
@@ -1229,42 +1296,47 @@
         el('brief-insights').innerHTML = (brief.insights || []).map(item => `
           <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
             <div class="flex items-center justify-between gap-2 flex-wrap">
-              <span class="font-title text-title-sm text-on-surface">${item.dimension}</span>
-              <span class="font-mono text-mono-sm border px-gutter-sm py-0.5 rounded-sm tabular-nums ${confidenceBadgeClass(item.confidence)}">${item.confidence} · ${item.posting_count}</span>
+              <span class="font-title text-title-sm text-on-surface">${escapeHtml(item.dimension)}</span>
+              <span class="font-mono text-mono-sm border px-gutter-sm py-0.5 rounded-sm tabular-nums ${confidenceBadgeClass(item.confidence)}">${escapeHtml(item.confidence)} · ${Number(item.posting_count)}</span>
             </div>
-            <p class="font-body text-body-sm text-on-surface">${item.finding}</p>
-            <p class="font-body text-body-sm text-on-surface-variant">Basis: ${item.rationale}</p>
+            <p class="font-body text-body-sm text-on-surface">${escapeHtml(item.finding)}</p>
+            <p class="font-body text-body-sm text-on-surface-variant">Basis: ${escapeHtml(item.rationale)}</p>
           </div>
         `).join('');
 
+        const leadSkills = (brief.recommendations.top_skills_to_lead || []).map(escapeHtml).join(', ') || 'N/A';
         el('brief-recs').innerHTML = `
-          <div><strong>Suggested title:</strong> ${brief.recommendations.suggested_job_title}</div>
-          <div><strong>Salary band:</strong> ${brief.recommendations.salary_band}</div>
-          <div><strong>Lead skills:</strong> ${(brief.recommendations.top_skills_to_lead || []).join(', ') || 'N/A'}</div>
-          <div><strong>Sourcing notes:</strong> ${brief.recommendations.sourcing_notes}</div>
+          <div><strong>Suggested title:</strong> ${escapeHtml(brief.recommendations.suggested_job_title)}</div>
+          <div><strong>Salary band:</strong> ${escapeHtml(brief.recommendations.salary_band)}</div>
+          <div><strong>Lead skills:</strong> ${leadSkills}</div>
+          <div><strong>Sourcing notes:</strong> ${escapeHtml(brief.recommendations.sourcing_notes)}</div>
         `;
         el('brief-recs-wrap').hidden = false;
 
-        el('brief-skills').innerHTML = (m.top_skills || []).slice(0, 6).map(s => `
-          <div class="flex flex-col gap-1">
-            <div class="flex items-center justify-between">
-              <span class="font-body text-body-sm text-on-surface">${s.skill}</span>
-              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">${s.posting_count} (${s.share_pct}%)</span>
+        el('brief-skills').innerHTML = (m.top_skills || []).slice(0, 6).map(s => {
+          const pct = Math.min(100, Math.max(4, Number(s.share_pct) || 0));
+          return `
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-sm text-on-surface">${escapeHtml(s.skill)}</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">${Number(s.posting_count)} (${pct}%)</span>
+              </div>
+              <div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+                <div class="h-full bg-primary rounded-full" style="width: ${pct}%"></div>
+              </div>
             </div>
-            <div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
-              <div class="h-full bg-primary rounded-full" style="width: ${Math.min(100, Math.max(4, s.share_pct))}%"></div>
-            </div>
-          </div>
-        `).join('');
+          `;
+        }).join('');
 
         const qaStr = (rn.questions_asked || []).length
-          ? rn.questions_asked.map((q, i) => `Q: ${q} → A: ${(rn.answers_given || [])[i] || ''}`).join(' | ')
+          ? rn.questions_asked.map((q, i) => `Q: ${escapeHtml(q)} → A: ${escapeHtml((rn.answers_given || [])[i] || '')}`).join(' | ')
           : 'None required';
+        const safeSources = (rn.sources_used || []).map(escapeHtml).join(', ') || 'None';
+        const safeAssumptions = (rn.assumptions || []).map(escapeHtml).join('; ');
         el('brief-notes-wrap').innerHTML = `
-          <div><strong>Sources:</strong> ${(rn.sources_used || []).join(', ') || 'None'} · <strong>Batches:</strong> ${rn.batches_processed} · <strong>Plan approved:</strong> ${rn.plan_approved_by_user ? 'Yes' : 'Auto'}</div>
+          <div><strong>Sources:</strong> ${safeSources} · <strong>Batches:</strong> ${Number(rn.batches_processed)} · <strong>Plan approved:</strong> ${rn.plan_approved_by_user ? 'Yes' : 'Auto'}</div>
           <div><strong>Clarifications:</strong> ${qaStr}</div>
-          ${(rn.assumptions || []).length ? `<div><strong>Assumptions:</strong> ${rn.assumptions.join('; ')}</div>` : ''}
-          ${(rn.warnings || []).length ? `<div class="text-warning"><strong>Warnings:</strong> ${rn.warnings.join('; ')}</div>` : ''}
+          ${safeAssumptions ? `<div><strong>Assumptions:</strong> ${safeAssumptions}</div>` : ''}
         `;
         el('brief-notes-wrap').hidden = false;
 
@@ -1278,8 +1350,9 @@
       el('scoutForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         clearError();
+        resetWorkspaceForNewScan();
         setPipelineStates({ intake: 'done', clarity: 'active' });
-        setLoading(true, 'Evaluating request clarity & Store preferences...');
+        setLoading(true, 'Evaluating request scope...');
         try {
           const res = await fetch('/api/runs', {
             method: 'POST',
@@ -1290,7 +1363,6 @@
               seniority: el('seniority').value.trim() || null,
               work_mode: el('work_mode').value || null,
               currency: el('currency').value.trim() || null,
-              user_id: el('user_id').value.trim() || 'default',
               notes: el('notes').value.trim() || null,
               auto_approve_plan: el('auto_approve_plan').checked,
             }),
@@ -1310,7 +1382,7 @@
         clearError();
         const answers = Array.from(el('clarifyQuestions').querySelectorAll('input')).map(i => i.value.trim());
         setPipelineStates({ intake: 'done', clarity: 'done', clarify: 'done', plan: 'active' });
-        setLoading(true, 'Resuming thread via Command(resume=...)...');
+        setLoading(true, 'Resuming scan with your clarifications...');
         try {
           const res = await fetch(`/api/runs/${currentThreadId}/resume`, {
             method: 'POST',
@@ -1332,7 +1404,7 @@
         clearError();
         const variants = el('plan_titles').value.split(/\n+/).map(s => s.trim()).filter(Boolean);
         setPipelineStates({ intake: 'done', clarity: 'done', clarify: 'done', plan: 'done', fetch: 'active', batch: 'active' });
-        setLoading(true, 'Fetching live postings & running Send() parallel batches...');
+        setLoading(true, 'Fetching live postings and analysing market...');
         try {
           const res = await fetch(`/api/runs/${currentThreadId}/resume`, {
             method: 'POST',
@@ -1349,7 +1421,7 @@
             }),
           });
           const data = await res.json();
-          if (!res.ok) throw new Error(data.detail || 'Plan approval resume failed');
+          if (!res.ok) throw new Error(data.detail || 'Plan approval failed');
           handleAgentResponse(data);
         } catch (err) {
           showError(err.message);
